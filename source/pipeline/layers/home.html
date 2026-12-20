@@ -1,0 +1,65 @@
+<section id="order" hidden aria-label="Layered drawing">
+ <div class="deskbar">
+  <div class="specbox">
+   <div class="sampleTools">
+    <button id="orderPrev" aria-label="Previous tree">‹</button>
+    <select id="orderSample" aria-label="Choose a tree photo"></select>
+    <button id="orderNext" aria-label="Next tree">›</button>
+   </div>
+   <span id="specNum"></span>
+  </div>
+  <div class="filterBlock"><span>Strokes</span><div class="limits" id="orderCaps" role="group" aria-label="Stroke count"></div></div>
+  <a id="toReplay" class="greenLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10ZM2 7.5 12 13 22 7.5M12 13V23"/></svg>3D replay<span>↗</span></a>
+ </div>
+ <div class="canvases">
+  <article class="sheet">
+   <div class="sheetTop">
+    <h2>Reference</h2>
+    <div class="refTabs" role="group" aria-label="Choose a reference view">
+     <button data-kind="input" aria-pressed="true">Photo</button>
+     <button data-kind="render" aria-pressed="false">Model</button>
+     <button data-kind="light" aria-pressed="false">Light</button>
+     <button data-kind="depth" aria-pressed="false">Depth</button>
+    </div>
+   </div>
+   <div class="paperPort"><div class="lens"><img id="reference" alt="Photo" draggable="false"></div></div>
+   <div class="sheetFoot"><span id="refLabel"></span><button id="syncZoom">Zoom both</button></div>
+  </article>
+  <article class="sheet">
+   <div class="sheetTop">
+    <h2>Sketch</h2>
+    <div class="drawTools">
+     <label><input type="checkbox" id="showNib" checked>Pen tip</label>
+     <label><input type="checkbox" id="routeTrace">Pen lifts</label>
+     <a id="toSvg" target="_blank" rel="noopener">SVG ↗</a>
+    </div>
+   </div>
+   <div class="paperPort">
+    <div class="lens">
+     <canvas id="ink" width="1200" height="1320" aria-label="SketchTree 12.5 drawing in progress"></canvas>
+     <canvas id="maskWood" width="1200" height="1320"></canvas>
+     <canvas id="tip" width="1200" height="1320"></canvas>
+    </div>
+    <span id="waiting" role="status">Loading strokes…</span>
+   </div>
+   <div class="sheetFoot"><span id="phase"></span><span id="spray"></span></div>
+  </article>
+ </div>
+ <div class="playdesk">
+  <div id="passStops" role="group" aria-label="Jump to the end of a layer"></div>
+  <div class="timeRow">
+   <button id="routePlay" class="greenLink" disabled><svg viewBox="0 0 20 20"><path d="M4 2 17 10 4 18Z"/></svg><span>Play</span></button>
+   <div class="stepTools">
+    <button id="routeReset" title="Restart" aria-label="Restart"><svg viewBox="0 0 20 20"><path d="M3 3V17M16 4 7 10 16 16Z"/></svg></button>
+    <button id="stepBack" title="Previous stroke" aria-label="Previous stroke"><svg viewBox="0 0 20 20"><path d="M13 4 7 10 13 16"/></svg></button>
+    <button id="stepAhead" title="Next stroke" aria-label="Next stroke"><svg viewBox="0 0 20 20"><path d="M7 4 13 10 7 16"/></svg></button>
+   </div>
+   <input id="routeSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Strokes drawn" disabled>
+   <output id="penCount" for="routeSeek"><strong>0</strong> strokes</output>
+   <select id="playRate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+ </div>
+ <footer class="homeLinks"><span>Each layer follows neighboring leaf clusters. Select a layer to see it completed.</span>
+  <div><a id="versionLink">Compare V12 and V12.5 ↗</a><a href="results-v12.5/comparison.mp4" id="demoLink" target="_blank" rel="noopener">Demo video ↗</a></div>
+ </footer>
+</section>

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.nb[ic]
+.venv/
+node_modules/
+/input/
+/results-v*/
+/outputs/
+/references/
+*.blend1
+*.blend2

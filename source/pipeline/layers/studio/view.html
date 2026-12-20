@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>__NAME__ · SketchTree 12.5</title>
+<style>
+:root{color-scheme:light;--bg:#f3f3ee;--ink:#183f36;--forest:#14523f;--muted:#536b62;--line:#d2dad2;--orange:#bc4e18;--sans:"Segoe UI",system-ui,sans-serif;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main{margin:auto;width:min(96%,1536px);padding:22px 0 16px}
+header,.top,.bar,.transport,.pair,.split,.strip,.row,nav,.toolbar{display:flex;align-items:center}
+header,.top,.bar,.split,.strip{justify-content:space-between;gap:10px}
+header{margin-bottom:17px}
+small{font:650 11px/1.4 var(--sans);letter-spacing:.2em;color:var(--forest)}
+h1{font:600 clamp(24px,2.3vw,36px)/1.18 Georgia,serif;margin:4px 0 0;letter-spacing:.005em}
+h2{font-size:15px;margin:0;letter-spacing:.005em}
+p{margin:0}
+button,select,input{color:inherit;font:inherit;accent-color:var(--forest)}
+button,select{cursor:pointer;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 14px;min-height:36px;line-height:1.25;white-space:nowrap}
+button:disabled{cursor:default;opacity:.45}
+button:enabled:hover,select:hover{background:#eef5f0;border-color:#9cb4a6}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,nav a:focus-visible{outline:2px solid #b8581b;outline-offset:2px}
+button[aria-pressed=true],button.major{background:var(--forest);border-color:var(--forest);color:white}
+button[aria-pressed=true]:hover,button.major:hover{background:#0f4434;border-color:#0f4434}
+nav,.row,.toolbar,.pair{gap:6px}
+nav a{color:var(--forest);text-decoration:none;padding:8px 11px;border:1px solid #b4c9ba;border-radius:8px;white-space:nowrap}
+#home{font-weight:600}
+#compare{color:var(--muted);padding-inline:7px;border-color:transparent}
+#compare:hover{color:var(--forest)}
+nav a:hover{background:white}
+header>div{min-width:0}
+h1{overflow-wrap:anywhere}
+.card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#tools{grid-column:1/-1;padding:13px 17px 14px}
+.top{border-bottom:1px solid #ecf0eb;padding:10px 15px;min-height:55px}
+.top button,.bar button{font-size:13px;min-height:31px;padding:6px 11px}
+.top h2{white-space:nowrap}
+.top span{font-size:12px;color:var(--muted)}
+.canvasbox{position:relative;width:100%;aspect-ratio:4/3}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#model{cursor:grab}
+#model:active{cursor:grabbing}
+#paper{cursor:crosshair}
+#paper:active{cursor:grabbing}
+.notice{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#fffffff2;text-align:center}
+.bar{border-top:1px solid #ecf0eb;padding:8px 15px;min-height:40px;color:var(--muted);font-size:12px}
+#mesh,#status{font-weight:600;color:var(--forest)}
+[data-highlight] #mesh,[data-highlight] #status{color:var(--orange)}
+.group,.toolbar{flex-wrap:wrap}
+#which{min-width:174px}
+#which,#speed{padding-right:6px;font-size:13px}
+#isolated[aria-pressed=true]{background:#a74c17;border-color:#a74c17;color:white}
+.transport [data-stage][aria-current=step]{background:#e5efe8;color:var(--forest);border-color:#95b9a7;font-weight:600}
+#which{max-width:218px}
+#phaseReadout{color:var(--forest);font-weight:600}
+#readout{font-size:13px;color:var(--muted);text-align:right}
+#readout strong{font:600 14px var(--mono);color:var(--ink)}
+.strip{padding-bottom:12px;border-bottom:1px solid #e3e9e2;flex-wrap:wrap}
+.transport{gap:12px;padding-top:12px}
+.transport button{min-height:34px;font-size:13px;padding:6px 12px}
+#play{min-width:80px}
+#single{min-width:80px}
+#seek{display:block;margin:0;width:100%;min-width:40px;height:28px;cursor:pointer}
+#steps{font:13px var(--mono);white-space:nowrap;min-width:110px;text-align:right}
+#speed{min-height:34px}
+#hint{margin:10px 4px 0;color:var(--muted);font-size:12px}
+#loading{font-size:13px}
+@media(min-width:960px){
+ main{width:min(96%,max(1020px,calc((100vh - 368px) * 8 / 3)),1536px)}
+}
+@media(max-width:1170px){
+ main{padding-top:15px}
+ #controls{gap:10px}
+ button,select{padding:7px 10px;font-size:13px}
+ .top,.bar{padding-inline:12px}
+ #readout{font-size:12px}
+ .strip{flex-wrap:wrap;justify-content:start;column-gap:14px}
+ #which{min-width:152px}
+ #tools{padding-inline:12px}
+}
+@media(max-width:950px){
+ .top span,.bar span:empty{display:none}
+ .top{padding:7px 10px;min-height:47px}
+ .top h2{font-size:14px}
+ #readout{width:100%;text-align:left}
+ .transport{flex-wrap:wrap;gap:6px 9px}
+ .transport .row{flex-wrap:wrap}
+ #seek{flex:1;min-width:120px}
+ .bar{flex-wrap:wrap;min-height:36px;padding:7px 9px;gap:2px 7px}
+}
+@media(max-width:695px){
+ main{width:96%;padding:11px 0 13px}
+ header{margin-bottom:9px;align-items:end}
+ small{font-size:9px;letter-spacing:.12em}
+ h1{font-size:21px}
+ nav{gap:3px}
+ nav a{font-size:12px;padding:6px 8px}
+ #controls{gap:7px}
+ .card{border-radius:10px}
+ .bar,.top{padding:6px 8px}
+ .top h2{font-size:13px}
+ .top button{font-size:12px;padding:4px 6px;min-height:27px}
+ .top{min-height:40px;gap:3px}
+ .bar{font-size:11px;min-height:32px}
+ .bar span:nth-child(2){display:none}
+ #tools{padding:9px}
+ button,select{min-height:34px;padding:6px 8px;font-size:12px}
+ .strip{gap:8px;padding-bottom:8px}
+ .transport{padding-top:8px}
+ .group{width:100%;gap:4px}
+ #which{flex:1;min-width:108px;max-width:200px;padding-left:6px}
+ .transport button{font-size:12px;padding:5px 8px}
+ #play,#single{min-width:50px}
+ #speed{font-size:12px;padding:5px}
+ #seek{order:-2;flex:1}
+ #steps{order:-1;font-size:12px;min-width:92px}
+ .transport .row{width:100%;gap:5px}
+ #hint{font-size:11px;margin-top:7px}
+}
+@media(max-width:520px){
+ main{max-width:432px}
+ #controls{grid-template-columns:1fr}
+ .canvasbox{width:min(100%,max(223px,calc((100svh - 390px)*.667)));margin:auto}
+ .top{min-height:36px;padding:5px 9px}
+ .bar{display:none}
+ #hint{margin-top:6px}
+ button,select{padding-inline:7px}
+ .toolbar button{flex:1}
+ .toolbar{width:100%;gap:4px}
+ .group button{padding-inline:6px}
+ .group select{font-size:12px}
+ #which{max-width:100%}
+ .transport .row button{padding-inline:5px;flex:1}
+ .transport .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #speed{grid-column:3/5;grid-row:1}
+ .transport .row button{padding-inline:2px}
+ .transport .row [data-stage]{min-height:49px}
+ #readout strong{font-size:12px}
+ #readout{font-size:11px}
+}
+@media(max-width:365px){
+ header{flex-wrap:wrap;gap:6px}
+ nav{width:100%}
+ .group button,.group select{font-size:11px}
+ .group button{padding-inline:4px}
+}
+
+@media(max-width:700px){.top{flex-wrap:wrap;gap:3px}.top .pair{flex-wrap:wrap}.top .pair button{padding:3px 6px}}
+header{display:grid;grid-template-columns:minmax(150px,1fr) minmax(auto,54%) minmax(190px,1fr);gap:12px}
+header nav{justify-self:end}
+.budgets{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 15px}
+#budgetBox{display:flex;flex-wrap:wrap;gap:3px;padding:3px;background:#e4e9e3;border-radius:10px}
+#budgetBox button{font-weight:600;min-height:33px;font-size:14px;transition:background .12s}
+#budgetBox button[aria-pressed=false]{background:transparent;border-color:transparent}
+#budgetBox button[aria-pressed=false]:hover{background:#f8faf7}
+#inkCount{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+#inkCount strong{font-size:17px;font-weight:700;color:var(--ink)}
+@media(max-width:1060px){#inkCount{font-size:12px} #inkCount strong{font-size:14px}#budgetBox button{padding-inline:9px;font-size:13px}}
+@media(max-width:880px){
+ header{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .budgets{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:5px}
+ #budgetBox{gap:2px}
+ #budgetBox button{min-height:29px;padding:5px 10px}
+}
+@media(max-width:500px){
+ .budgets{gap:4px;justify-content:center}
+ #budgetBox{width:100%}
+ #budgetBox button{flex:1;font-size:12px;padding:5px}
+ .canvasbox{width:min(100%,max(201px,calc((100svh - 442px)*.667)))}
+}
+@media(max-width:410px){.viewLabel{display:none}.group{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto}#which{min-width:0;width:100%}}
+@media(min-width:731px) and (max-width:1060px){.transport button{padding-inline:7px}}
+@media(max-width:410px){header{gap:5px}nav{width:auto}nav a,#compare{padding-inline:6px}#which{max-width:100%}}
+#route[aria-pressed=true]{background:#a74c17;border-color:#a74c17}
+#route[aria-pressed=false]{color:var(--orange);border-color:#d9b39e}
+[data-stage] span{margin-left:6px;font:600 12px var(--mono);opacity:.8}
+#readout{font-variant-numeric:tabular-nums}
+@media(max-width:1160px){.strip{gap:9px}.top .pair{gap:4px}}
+@media(max-width:900px){.top .pair button{padding-inline:6px}.top h2{font-size:13px}}
+@media(max-width:730px){[data-stage] span{display:block;margin:3px 0 0}.top{flex-wrap:wrap;gap:2px}.top .pair{flex-wrap:wrap}}
+@media(max-width:410px){.top .pair button{padding-inline:4px;font-size:11px}#readout{font-size:11px}}
+/* Reserve space for English controls and cluster labels. */
+header{grid-template-columns:minmax(144px,1fr) minmax(auto,48%) minmax(209px,1fr)}
+header small{letter-spacing:.12em}
+#which{min-width:150px;max-width:201px}
+.top,.top .pair,.bar,.transport,.transport .row{flex-wrap:wrap}
+.top,.bar{row-gap:5px}
+#seek{flex:1;min-width:80px}
+#readout{margin-left:auto}
+#steps{min-width:0;font-family:var(--sans)}
+@media(max-width:1260px){.toolbar button,.group button{padding-inline:10px}.strip{justify-content:flex-start}#readout{margin-left:0}}
+@media(max-width:960px){header{grid-template-columns:minmax(0,1fr) auto}.budgets{grid-column:1/-1;grid-row:2;justify-content:space-between}}
+@media(max-width:750px){#seek{min-width:105px}#readout{font-size:12px}}
+@media(max-width:695px){#which{min-width:90px;flex:1}.toolbar button,.group button{padding-inline:7px}.transport .row{gap:4px}.transport button{padding-inline:7px}}
+@media(max-width:520px){
+ .toolbar button,.group button{padding-inline:5px}
+ .transport .row{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #play,#single{white-space:normal;line-height:1.05}
+ #which{min-width:0;max-width:none}
+ #steps{font-family:var(--sans)}
+ .transport .row [data-stage]{padding-inline:1px}
+}
+@media(max-width:405px){.group button,.toolbar button,.transport button{font-size:11px;padding-inline:4px}.group{grid-template-columns:auto minmax(0,1fr) auto auto}.toolbar button{padding-inline:3px}.top .pair{gap:3px}.top .pair button{font-size:11px;padding-inline:4px}.top h2{font-size:12px}}
+@media(max-width:365px){.toolbar button{padding-inline:2px}header small{font-size:8px;letter-spacing:.06em}header h1{font-size:18px}nav a,#compare{padding-inline:4px;font-size:11px}.top{min-height:40px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><small>SKETCHTREE 12.5<span class="viewLabel"> · 3D REPLAY</span></small><h1>__NAME__</h1></div>
+ <section class="budgets" aria-label="Stroke limit">
+  <div id="budgetBox" role="group" aria-label="Select a stroke limit">__BUTTONS__</div>
+  <output id="inkCount" aria-live="polite">Reading strokes…</output>
+ </section>
+ <nav aria-label="Navigation">
+  <a id="home" href="../../index.html#order" title="Return to the drawing workspace">← Drawing</a>
+  <a id="compare" href="../../compare-12.5.html" title="Compare V12 and V12.5 in sync" aria-label="Compare V12 and V12.5">Compare versions</a>
+ </nav>
+</header>
+<div id="controls" inert>
+ <section class="card">
+  <div class="top"><h2>3D model</h2><div class="pair"><span>Drag to rotate</span><button id="align">Match sketch</button></div></div>
+  <div class="canvasbox"><canvas width="1440" height="1080" id="model" aria-label="3D tree. Drag to rotate. Select a branch or leaf cluster."></canvas><div class="notice" id="load3d">Loading the 3D model…</div></div>
+  <div class="bar"><span id="mesh">Full model</span><span id="angle"></span></div>
+ </section>
+ <section class="card">
+  <div class="top"><h2 id="titleInk">Final sketch</h2><div class="pair"><button id="route" aria-pressed="false" title="Show the cluster sequence for this layer">Route</button><button id="black" aria-pressed="true">Ink</button><button id="colors" aria-pressed="false">Cluster colors</button></div></div>
+  <div class="canvasbox"><canvas width="1440" height="1080" id="paper" aria-label="Sketch. Click a stroke to locate it on the model. Drag to pan."></canvas><div class="notice" id="loading">Loading strokes…</div></div>
+  <div class="bar"><span id="status"></span><span id="mode">Click a stroke to select its cluster</span></div>
+ </section>
+ <section class="card" id="tools">
+  <div class="strip">
+   <div class="toolbar">
+   <button id="whole" aria-pressed="true">Full tree</button><button id="trunk" aria-pressed="false" title="Zoom in on the bark and branch joints">Trunk</button><button id="crown" aria-pressed="false">Canopy</button><button id="zoom">Zoom in</button><button id="isolated">Isolate</button>
+   </div>
+   <div class="row group">
+   <button id="prev" aria-label="Previous cluster">Prev</button><select id="which" aria-label="Select a layer and cluster"></select><button id="next" aria-label="Next cluster">Next</button><button id="clear">Clear</button>
+   </div>
+   <p id="readout"><span id="phaseReadout"></span><span id="info"></span></p>
+  </div>
+  <div class="transport">
+   <div class="row">
+   <button id="play" class="major">Replay</button><button id="single">First cluster</button>
+   <button id="structure" data-stage="wood" title="Show the full branch structure before adding foliage">Branches</button>
+   <button id="outline" data-stage="outline">Outline</button>
+   <button id="tone" data-stage="tone">Shading</button>
+   <button id="end" data-stage="detail">Details</button>
+   <select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="12">12×</option><option value="36">36×</option><option value="120">120×</option></select>
+   </div>
+   <input type="range" id="seek" min="0" max="1" value="1" aria-label="Stroke progress">
+   <output id="steps" for="seek"></output>
+  </div>
+ </section>
+</div>
+<p id="hint">Click a cluster in either view. Scroll to zoom. Drag the sketch to pan both views.</p>
+</main>
+<script type="application/octet-stream" id="scene">__SCENE__</script>
+__SESSIONS__
+<script>__MODEL_JS__</script>
+<script>__VIEW_JS__</script>
+</body>
+</html>
