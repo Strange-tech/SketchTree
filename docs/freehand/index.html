@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8f4">
+  <link rel="icon" href="../input/tree.jpg">
+  <title>SketchTree · Freehand</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<header><div class="wrap navBar">
+  <div class="brand"><a href="../">SketchTree</a><span>V12.5</span></div>
+  <nav aria-label="Main navigation"><a href="../#gallery">Gallery</a><a href="../#order">Drawing</a><a href="../#compare">Methods</a><a href="./" aria-current="page">Freehand</a></nav>
+</div></header>
+<main class="wrap" id="studio" data-state="empty">
+  <div class="intro">
+    <div><h1>Freehand studio</h1><p>Draw lines for branches and loops for foliage. SketchTree builds a 3D tree and draws it in ink.</p></div>
+    <div class="inputs">
+      <label>Light<select id="light"><option value="left">Upper left</option><option value="overhead">Overhead</option><option value="right">Upper right</option></select></label>
+      <label>Stroke limit<select id="budget"><option>100</option><option>500</option><option value="1000">1,000</option><option value="0" selected>Unlimited</option></select></label>
+      <button id="generate" class="primary" disabled>Generate tree <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div class="sheets">
+    <section aria-labelledby="inputTitle">
+      <div class="bar"><h2 id="inputTitle">Your sketch</h2>
+        <div class="recall"><select id="sample" aria-label="Choose a drawing"><option value="oak">Broadleaf</option><option value="pine">Conifer</option><option value="fork">Bare tree</option><option value="custom">My drawing</option></select><button id="clear">Clear</button></div>
+      </div>
+      <div class="tools" role="group" aria-label="Drawing tool">
+        <button data-tool="auto" aria-pressed="true" title="Recognize branches and crowns">Auto</button>
+        <button data-tool="branch" aria-pressed="false">Branch</button>
+        <button data-tool="canopy" aria-pressed="false">Canopy</button>
+        <button data-tool="erase" aria-pressed="false" title="Erase a stroke">Eraser</button>
+        <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>↷</button>
+      </div>
+      <div class="paper board"><canvas id="board" width="1200" height="1320" aria-label="Draw a tree with a mouse, pen or finger"></canvas>
+        <div id="hint" class="hint" hidden>Draw your tree here</div>
+      </div>
+      <div class="foot"><label class="check"><input type="checkbox" id="bare"> Bare branches</label><button id="json" class="link">Save input</button></div>
+    </section>
+    <section aria-labelledby="modelTitle">
+      <div class="bar"><h2 id="modelTitle">3D model</h2><button id="glb" class="link" disabled>Download GLB ↓</button></div>
+      <div class="tools" role="group" aria-label="3D and drawing guides">
+        <button data-view="model" aria-pressed="true">Model</button>
+        <button data-view="depth" aria-pressed="false">Depth</button>
+        <button data-view="light" aria-pressed="false">Light</button>
+        <button id="reset" class="link" disabled>Front view</button>
+      </div>
+      <div class="paper"><canvas id="model" tabindex="0" width="600" height="660" aria-label="Rotatable 3D tree. Drag or press arrow keys to orbit."></canvas>
+        <div class="hint" id="modelHint">Generate a tree to see the model</div></div>
+      <div class="foot"><span id="modelNote">Drag to rotate</span><span id="faceCount"></span></div>
+    </section>
+    <section aria-labelledby="inkTitle">
+      <div class="bar"><h2 id="inkTitle">Agentic sketch</h2><button id="svg" class="link" disabled>Download SVG ↓</button></div>
+      <div class="tools" role="group" aria-label="Jump to a completed layer">
+        <button data-layer="0" disabled>Outline</button><button data-layer="1" disabled>Shading</button><button data-layer="2" disabled>Details</button>
+        <span id="number"></span>
+      </div>
+      <div class="paper"><canvas id="sketch" width="1200" height="1320" aria-label="Pen strokes on the front projection"></canvas>
+        <div class="hint" id="inkHint">Your ink drawing will appear here</div></div>
+      <div class="foot player"><button class="link" id="play" disabled>Play</button><input type="range" min="0" max="1" step="1" value="0" id="seek" aria-label="Strokes drawn" disabled><span id="progress">0 / 0</span></div>
+    </section>
+  </div>
+  <div class="notice"><output id="status" aria-live="polite">Preparing the example…</output><span>Drawings stay in this browser.</span></div>
+  <div class="roles">
+    <div><h3>Planner</h3><p id="planner">Sets the stroke budget and visits nearby leaf clusters within each layer.</p></div>
+    <div><h3>Executor</h3><p id="executor">Builds a mesh and uses depth and light maps to draw tapered strokes.</p></div>
+    <div><h3>Judger</h3><p id="judger">Measures ink coverage and checks each stroke against the visible model.</p></div>
+  </div>
+  <details><summary>How the tools work</summary>
+    <p><strong>Start a drawing.</strong> Choose Clear for a blank page. Use Auto for open branches and closed crowns, or select a specific tool. The eraser removes a whole stroke. Select Bare branches to suppress foliage. Select Generate tree after editing.</p>
+    <p><strong>Executor tools.</strong> WatchHuman samples YouTube drawing lessons for offline study of artists’ techniques. In this studio, the modeler fits connected branches and leaf clusters to the sketch. The map generator computes depth and light. The pen tool draws variable-width curves from the visible surfaces.</p>
+    <p><strong>Feedback and verification.</strong> The Judger compares coverage with the target tone. The Planner favors areas that still need ink and can stop below the selected limit. The final check verifies layer order and every stroke’s 3D anchor. Choose a layer to inspect it or download the finished SVG.</p>
+    <p><strong>What the sketch leaves open.</strong> A single view cannot specify hidden branches or depth. This local procedural model estimates them and uses the light you choose. Rotating the model leaves the drawing camera fixed. The <a href="../">photo gallery</a> uses a separate Blender pipeline.</p>
+  </details>
+</main>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>

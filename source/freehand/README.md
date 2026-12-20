@@ -35,3 +35,7 @@ The origin is the top left. Use `auto` for geometric classification, `branch` fo
 - **Judger**. An ink coverage estimate feeds back into the location of each new shading stroke. The planner favors visible patches with the largest remaining tone deficit and avoids already saturated areas. After drawing, `verify` checks layer boundaries, the stroke cap and each projected anchor against the visible object before export. The tool can finish below the cap. Unlimited estimates the number of useful marks from projected area and tone.
 
 The desktop project's WatchHuman tool studies drawing procedures in YouTube demonstrations offline. The whiteboard uses the resulting drawing conventions. It runs the geometric tools locally and has no video or model service dependency. The photo gallery uses a separate Blender and vision workflow. Here the artist supplies the structure and can set the light because a contour alone does not establish illumination.
+
+## Publish the studio
+
+From this directory, run `node publish.mjs` to refresh the browser modules in `../../docs/freehand/`. Serve the entire `docs` folder over HTTP. A web worker builds the model, rasterizes the front maps and plans the strokes. The GLB is a static mesh of intersecting wood tubes and thin folded leaves, intended for viewing and editing. The mesh and SVG share the same front camera. Rotating the preview preserves the exported geometry.

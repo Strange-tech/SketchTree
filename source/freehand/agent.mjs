@@ -28,6 +28,26 @@ function frame(tree,mesh){
   const [a,b,c]=tree.source.transform;
   tree.source.transform=[a*s,b*s+offset[0],c*s+offset[1]];
 }
+// Map a folded leaf's fine-scale lighting into broader, readable canopy masses.
+// Blend surface orientation and depth with the actual cast-shadow field. The
+// chosen world light controls the bright side of both the crown and each spray.
+function crownTone(tree,field,light){
+  if(!tree.clusters.length)return;
+  const {owner,depth,shade,width:w,height:h}=field;
+  const near=tree.clusters;
+  const x0=Math.min(...near.map(c=>c.x-c.rx)),x1=Math.max(...near.map(c=>c.x+c.rx));
+  const y0=Math.min(...near.map(c=>c.y-c.ry)),y1=Math.max(...near.map(c=>c.y+c.ry));
+  const z0=Math.min(...near.map(c=>c.z-c.rz)),z1=Math.max(...near.map(c=>c.z+c.rz));
+  const [lx,ly,lz]=light.map(v=>v/Math.hypot(...light));
+  for(let i=0;i<owner.length;i++){
+    if(owner[i]<10000)continue;
+    const c=near[owner[i]-10000],x=i%w+.5,y=h-Math.floor(i/w)-.5,z=depth[i];
+    const nx=(x-c.x)/c.rx,ny=(y-c.y)/c.ry,nz=(z-c.z)/c.rz;
+    const incident=(nx*lx+ny*ly+nz*lz)/Math.max(.3,Math.hypot(nx,ny,nz));
+    const broad=lx*((x-x0)/(x1-x0)-.5)+ly*((y-y0)/(y1-y0)-.5)+lz*((z-z0)/(z1-z0)-.5);
+    shade[i]=Math.max(.035,Math.min(.97,.53*shade[i]+.25-.29*incident-.41*broad));
+  }
+}
 export function verify(tree,field,plan){
   const objects=new Set([...tree.branches,...tree.clusters].map(item=>item.id));
   if(!plan.events.length||plan.draws!==plan.events.length||plan.budget&&plan.draws>plan.budget)
@@ -61,6 +81,7 @@ export function runAgent(input,opts={},onStage=()=>{}){
   frame(tree,mesh);
   onStage('light');
   const field=project(mesh,{light:lights[light]});
+  crownTone(tree,field,lights[light]);
   onStage('plan');
   const plan=planInk(tree,field,{budget});
   onStage('verify');

@@ -6,6 +6,8 @@ SketchTree turns a single photograph of a tree into a layered pen sketch. A 3D t
 
 ## Explore the project
 
+In the [Freehand studio](https://strange-tech.github.io/SketchTree/freehand/), draw open lines for branches and loops for leaves. The local planner fits a tree, estimates hidden depth and draws it in layers. Rotate the model, inspect the light and depth maps, and download a GLB mesh or the SVG. The [same tools run from the command line](source/freehand/README.md).
+
 The gallery opens in **Unlimited**. Each sketch draws once in 8.2 seconds, then the finished drawing stays on screen. Select **All counts** to compare 100, 500, 1,000 and unlimited strokes for any of the 15 trees. Choose **Replay** to locate a stroke on the 3D model, or **SVG** to download its vector drawing.
 
 The [lighting comparison](source/lighting.md) shows how shadows change with the direction of light in each photograph. Open **Drawing → Light** to inspect the shading guide for a tree.

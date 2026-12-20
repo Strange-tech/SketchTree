@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
 
 
 def web_image(data):
@@ -71,6 +72,8 @@ def template(html):
 def animated_gallery(html):
     """Add lightweight, viewport-aware animation to the public gallery only."""
     folder = Path(__file__).parent
+    html=edit(html,'id="compareTab">Methods</a></nav>',
+              'id="compareTab">Methods</a><a href="freehand/">Freehand</a></nav>')
     js = (folder/'gallery_loops.js').read_text(encoding='utf8').strip()
     css = (folder/'gallery_loops.css').read_text(encoding='utf8').strip()
     html=html.replace('.open img{', '.open img,.open video{')
@@ -205,6 +208,8 @@ def build(root,out):
     put('svg.html',EXPORT_PAGE.encode('utf8'))
     put('index.html',gallery((root/'index.html').read_text(encoding='utf8')).encode('utf8'))
     put('compare-12.5.html',comparison((root/'compare-12.5.html').read_text(encoding='utf8')).encode('utf8'))
+    studio=Path(__file__).resolve().parents[1]/'freehand'
+    subprocess.run(['node',str(studio/'publish.mjs'),str(docs/'freehand')],check=True)
     print('Gallery, comparison, exports and media:',len(info['items']),'trees,',written,'bytes')
 
 
