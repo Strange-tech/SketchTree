@@ -1,6 +1,6 @@
 # SketchTree
 
-[Open the gallery](https://strange-tech.github.io/SketchTree/) · [Watch a drawing](https://strange-tech.github.io/SketchTree/?tree=tree&budget=1000#order) · [Compare stroke order](https://strange-tech.github.io/SketchTree/compare-12.5.html)
+[Open the gallery](https://strange-tech.github.io/SketchTree/) · [Interactive poster](https://strange-tech.github.io/SketchTree/poster/) · [Watch a drawing](https://strange-tech.github.io/SketchTree/?tree=tree&budget=1000#order) · [Compare stroke order](https://strange-tech.github.io/SketchTree/compare-12.5.html)
 
 SketchTree turns a single photograph of a tree into a layered pen sketch. A 3D tree model guides which branches remain visible, how the foliage overlaps, and where to place shadows. The drawing is made of individual pressure-varying vector strokes.
 
