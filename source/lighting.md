@@ -55,4 +55,4 @@ python publish/check_photo.py --desktop ARCHIVE --root BUILD --out BUILD/measure
 python publish/install_lighting.py --root BUILD --models BUILD/models --docs SITE
 ```
 
-Each gallery clip contains 246 drawing frames and 48 hold frames at 30 fps. A card pauses when it scrolls off screen. Visitors who prefer reduced motion see the finished image until they choose Play. The two separate V12 and V12.5 comparison films are exported separately using `pipeline/layers/demo.cjs`.
+Each gallery preview plays once per tree and stroke count during a page visit. A card pauses off screen and resumes where it stopped. After 246 drawing frames and 48 hold frames at 30 fps, the full-resolution finished image stays visible. Visitors who prefer reduced motion see the finished image until they choose Play. The V12 and V12.5 comparison films are exported separately using `pipeline/layers/demo.cjs`.
