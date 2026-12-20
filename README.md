@@ -31,4 +31,3 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 Open [localhost:8000](http://localhost:8000/) in a recent browser with WebGL and gzip decompression support. The browser loads compressed stroke and geometry data on demand.
 
 The [source guide](source/README.md) describes the drawing pipeline, the available inputs and the steps for reproducing stroke order. The public site includes the finished examples and interactive data. Local working directories and historical build caches are omitted.
-

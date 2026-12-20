@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SketchTree · SVG</title>
+<style>
+body{margin:0;color:#113d32;background:#f3f5f0;font:16px/1.5 'Segoe UI',sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 4%;background:white;border-bottom:1px solid #d4dfd6}
+a{font-weight:600;color:inherit;text-decoration:none}#save{background:#08634f;color:white;padding:8px 14px;border-radius:6px}
+img{display:block;margin:18px auto;max-width:95vw;max-height:84vh;cursor:zoom-in}
+img.large{max-width:none;max-height:none;cursor:zoom-out}
+</style></head>
+<body>
+<header><a href="index.html">SketchTree</a><span id="status" role="status">Preparing SVG…</span><a id="save" hidden>Download SVG</a></header>
+<img id="drawing" alt="">
+<script src="gallery-data.js"></script><script>
+const statusText=document.getElementById('status'),img=document.getElementById('drawing'),save=document.getElementById('save');
+SketchFiles.exportFile(location.href).then(f=>{
+  save.href=img.src=URL.createObjectURL(f.blob);save.download=f.name;save.hidden=false;
+  statusText.textContent=img.alt=f.name;img.onclick=()=>img.classList.toggle('large');
+}).catch(()=>{statusText.textContent='Could not open this drawing. Please return to the gallery.'});
+</script></body></html>
