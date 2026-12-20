@@ -497,7 +497,7 @@ globalThis.createTreeModel = async function createTreeModel(canvas, sceneAsset, 
     if (!l) return new Float32Array([1,0,0,0,0,Math.sign(y),0,-Math.sign(y),0]);
     return new Float32Array([z/l, -x*y/(d*l), x/d, 0, l/d, y/d, -x/l, -y*z/(d*l), z/d]);
   }
-  const [sx,sy,sz] = session.lighting?.toward_sun_xyz || [-8,-3.1,5.4];
+  const [sx,sy,sz] = session.lighting.toward_sun_xyz;
   const light = matrix(sx,sz,-sy);
   for (const p of [depth, object]) {
     gl.useProgram(p.program);
