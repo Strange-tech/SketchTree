@@ -2,7 +2,8 @@
 
 Use together with pack_3d.py. Both exporters write different files in the same
 destination. Drawing playback, SVG download and both 3D players reuse each
-tree's four compressed ink records. No server-side executable is required.
+tree's four compressed ink records. Run render_previews.cjs after packing the
+3D records to populate the gallery's muted video previews.
 """
 from argparse import ArgumentParser
 import json
@@ -67,6 +68,41 @@ def template(html):
     return html
 
 
+def animated_gallery(html):
+    """Add lightweight, viewport-aware animation to the public gallery only."""
+    folder = Path(__file__).parent
+    js = (folder/'gallery_loops.js').read_text(encoding='utf8').strip()
+    css = (folder/'gallery_loops.css').read_text(encoding='utf8').strip()
+    html=html.replace('.open img{', '.open img,.open video{')
+    html=edit(html,'</style>',css+'\n</style>')
+    html=edit(html,'<div class="limits" id="galleryCaps" role="group" aria-label="Gallery stroke count"></div></div>',
+              '''<div class="limits" id="galleryCaps" role="group" aria-label="Gallery stroke count"></div>
+   <button type="button" class="smallbtn" id="galleryToggle" aria-controls="grid">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg><span>Pause</span>
+   </button>
+  </div>''')
+    html=edit(html,'Open a photo and sketch to zoom in, or compare all four stroke counts.',
+              'Each sketch follows the light in its photo. Open a pair to zoom in.')
+    html=edit(html,"const requested=items.findIndex",js+"\nconst requested=items.findIndex")
+    # Keep the lighter 1,000-stroke start for Drawing and Methods until a
+    # visitor picks a stroke count explicitly. Respect incoming deep links.
+    html=edit(html,"const query=new URLSearchParams(location.search);",
+              """const query=new URLSearchParams(location.search);
+let hasStrokeChoice=caps.includes(query.get('budget'));""")
+    html=edit(html,"if(k!=='all')selected=k;","if(k!=='all'){selected=k;hasStrokeChoice=true}")
+    html=edit(html,"b.onclick=()=>change(specimen,k);","b.onclick=()=>{hasStrokeChoice=true;change(specimen,k)};")
+    html=edit(html," for(const [id,link] of [['gallery','allTab']",
+              """ if(!hasStrokeChoice)selected=show==='gallery'?'unlimited':'1000';
+ for(const [id,link] of [['gallery','allTab']""")
+    html=edit(html,"""    const r=variant(i),img=card.querySelector('.open img:last-child');
+    if(img.getAttribute('src')!==r.preview)img.src=r.preview;""",
+              """    const r=variant(i);
+    galleryLoops.setPreview(card.querySelector('.open'),r);""")
+    return edit(html,"   op.append(photo(r.input,r.name+' photo'),photo(r.preview,r.name+' sketch'));",
+               """   op.append(photo(r.input,r.name+' photo'));
+   galleryLoops.setPreview(op,r);""")
+
+
 def gallery(html):
     html=template(html)
     # Rewrite only the embedded records, keeping the original English layout.
@@ -75,6 +111,7 @@ def gallery(html):
     data,end=json.JSONDecoder().raw_decode(html,start)
     for item in data['items']:
         for cap,v in item['variants'].items():
+            v['clip']=v['preview'].rsplit('/',1)[0]+'/drawing.mp4'
             v['motion']='results-v12.5/'+item['id']+'/3d/ink-'+cap+'.bin'
             v['svg']='svg.html?tree='+item['id']+'&budget='+cap+'&version=12.5'
     html=html[:start]+json.dumps(data,separators=(',',':'),ensure_ascii=True).replace('<',r'\u003c')+html[end:]
@@ -89,7 +126,7 @@ def gallery(html):
  }).catch(err=>{if(request===token){console.error(err);fail()}});""")
     html=edit(html,'     img.src=src\n','     SketchFiles.magnify(img,src)\n')
     html=edit(html,'Open the SVG for the finished drawing','Download the SVG for the finished drawing')
-    return html
+    return animated_gallery(html)
 
 
 def comparison(html):

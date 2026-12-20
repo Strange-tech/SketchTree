@@ -36,8 +36,8 @@ def curves(mask,n=30,ds=2.5):
         line=cv2.approxPolyDP(q,.71,True).reshape((-1,2))
         if len(line)>2:yield sample(np.vstack([line,line[0]]),ds).tolist()
 class Plate:
-    def __init__(self,tag,model):
-        self.sun=json.loads((WORK/"sun.json").read_text(encoding="utf8"))
+    def __init__(self,tag,model,photo_prior=None):
+        self.sun = None if photo_prior else json.loads((WORK/"sun.json").read_text(encoding="utf8"))
         self.tag=tag
         self.geom=model
         camera=np.load(WORK/(tag+'-camera.npz'))
@@ -84,7 +84,7 @@ class Plate:
             self.id[tile][exposed]=name
             self.near[tile][exposed]=near
             self.groups[name]=(x0,y0,x1,y1,depth)
-        self.light=Light(self,raw)
+        self.light=Light(self,raw,photo_prior)
         self.planes=self.light.value
         self.texture=self.light.fine
         self.margin=cv2.dilate(self.rim,np.ones((9,9),'f'))-cv2.erode(self.rim,np.ones((9,9),'f'))
@@ -511,9 +511,9 @@ def vector(path,events,title):
         out.append(f'<path id="e{i}" data-mesh="{e["mesh"]}" data-world="{xyz}" data-brush="{e["brush"]}"{attr} opacity="{e["a"]}" d="{e["d"]}"/>')
     out.append('</svg>')
     path.write_text('\n'.join(out),encoding='utf8',newline='\n')
-def build(tag,model,folder=OUT,min_gap=.38):
+def build(tag,model,folder=OUT,min_gap=.38,photo_prior=None):
     folder.mkdir(exist_ok=True,parents=True)
-    f=Plate(tag,model)
+    f=Plate(tag,model,photo_prior)
     s=Session(f,min_gap).plan()
     clusters=[g for g in s.groups if g['cluster'] is not None]
     count=Counter(e['kind'] for e in s.events)

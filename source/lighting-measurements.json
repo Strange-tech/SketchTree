@@ -1,0 +1,3801 @@
+{
+  "method": {
+    "grid": [
+      8,
+      6
+    ],
+    "darkness": "One minus Rec.709 luma on sRGB channels, in [0,1]. Observed tone includes albedo and exposure.",
+    "sampling": "Match projected foreground and visible model foliage after erosion and excluding traced wood. Compare cell means weighted by common pixels. Ignore cells below 5% support.",
+    "sides": "Split the projected foliage bounds at the horizontal midpoint. Positive right_minus_left means the right side is darker or more densely marked. Relative difference divides by the sum of both means.",
+    "strokes": "Count crown draw anchors once. Normalize by the full visible projected foliage area on each side. The mesh expectation fixes total marks per cluster and assigns them in proportion to the cluster's projected side shares.",
+    "summary": "Equal image weights. Directional agreement omits photos with less than 0.025 absolute luma difference. All correlations are Pearson r. Null when a variable is constant."
+  },
+  "items": [
+    {
+      "id": "tree",
+      "budget": "100",
+      "photo": {
+        "left": 0.5065320060750608,
+        "right": 0.5195767409310056,
+        "right_minus_left": 0.013044734855944817,
+        "relative": 0.012712819078880434
+      },
+      "projection": "silhouette_bounds",
+      "valid_patches": 35,
+      "core_pixels": 185757,
+      "visible_leaf_pixels": [
+        190120,
+        192049
+      ],
+      "before": {
+        "patch_correlation": 0.3664168012418431,
+        "ink_darkness": {
+          "left": 0.08200447822356603,
+          "right": 0.13681128973711884,
+          "right_minus_left": 0.05480681151355281,
+          "relative": 0.250470119335276
+        },
+        "strokes": {
+          "left": 29,
+          "right": 46,
+          "per_10k_leaf_pixels": {
+            "left": 1.5253524090048391,
+            "right": 2.395222052705299,
+            "right_minus_left": 0.86986964370046,
+            "relative": 0.22187300667184026
+          },
+          "expected_right_at_fixed_cluster_totals": 45.02986147057722,
+          "right_minus_mesh_expectation": 0.9701385294227833,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8871046619714192,
+        "ink_darkness": {
+          "left": 0.0957429372362878,
+          "right": 0.09839729258790537,
+          "right_minus_left": 0.0026543553516175794,
+          "relative": 0.013672361230958024
+        },
+        "strokes": {
+          "left": 33,
+          "right": 42,
+          "per_10k_leaf_pixels": {
+            "left": 1.7357458447296443,
+            "right": 2.1869418742091864,
+            "right_minus_left": 0.45119602947954207,
+            "relative": 0.11502216383454557
+          },
+          "expected_right_at_fixed_cluster_totals": 40.23501700278287,
+          "right_minus_mesh_expectation": 1.7649829972171318,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree",
+      "budget": "500",
+      "photo": {
+        "left": 0.5065320060750608,
+        "right": 0.5195767409310056,
+        "right_minus_left": 0.013044734855944817,
+        "relative": 0.012712819078880434
+      },
+      "projection": "silhouette_bounds",
+      "valid_patches": 35,
+      "core_pixels": 185757,
+      "visible_leaf_pixels": [
+        190120,
+        192049
+      ],
+      "before": {
+        "patch_correlation": 0.396335973245145,
+        "ink_darkness": {
+          "left": 0.20858138225864375,
+          "right": 0.30376430384198094,
+          "right_minus_left": 0.09518292158333719,
+          "relative": 0.1857787118454302
+        },
+        "strokes": {
+          "left": 186,
+          "right": 246,
+          "per_10k_leaf_pixels": {
+            "left": 9.78329476120345,
+            "right": 12.809230977510948,
+            "right_minus_left": 3.025936216307498,
+            "relative": 0.13393527803410993
+          },
+          "expected_right_at_fixed_cluster_totals": 242.57621633393433,
+          "right_minus_mesh_expectation": 3.423783666065674,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9462666451151877,
+        "ink_darkness": {
+          "left": 0.2077901695586841,
+          "right": 0.22240267324128213,
+          "right_minus_left": 0.014612503682598033,
+          "relative": 0.03396733331845004
+        },
+        "strokes": {
+          "left": 212,
+          "right": 220,
+          "per_10k_leaf_pixels": {
+            "left": 11.150852093414686,
+            "right": 11.455409817286213,
+            "right_minus_left": 0.30455772387152713,
+            "relative": 0.01347227264173922
+          },
+          "expected_right_at_fixed_cluster_totals": 220.05871848987843,
+          "right_minus_mesh_expectation": -0.05871848987843009,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree",
+      "budget": "1000",
+      "photo": {
+        "left": 0.5065320060750608,
+        "right": 0.5195767409310056,
+        "right_minus_left": 0.013044734855944817,
+        "relative": 0.012712819078880434
+      },
+      "projection": "silhouette_bounds",
+      "valid_patches": 35,
+      "core_pixels": 185757,
+      "visible_leaf_pixels": [
+        190120,
+        192049
+      ],
+      "before": {
+        "patch_correlation": 0.39497906934420707,
+        "ink_darkness": {
+          "left": 0.27384601099981837,
+          "right": 0.3774482846214371,
+          "right_minus_left": 0.10360227362161872,
+          "relative": 0.15907136653606763
+        },
+        "strokes": {
+          "left": 413,
+          "right": 457,
+          "per_10k_leaf_pixels": {
+            "left": 21.723122238586157,
+            "right": 23.796010393180907,
+            "right_minus_left": 2.07288815459475,
+            "relative": 0.04553883245894969
+          },
+          "expected_right_at_fixed_cluster_totals": 462.99422921124534,
+          "right_minus_mesh_expectation": -5.99422921124534,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9596159425631767,
+        "ink_darkness": {
+          "left": 0.2591299319874651,
+          "right": 0.2791991909931072,
+          "right_minus_left": 0.020069259005642104,
+          "relative": 0.03728064886128478
+        },
+        "strokes": {
+          "left": 424,
+          "right": 446,
+          "per_10k_leaf_pixels": {
+            "left": 22.301704186829372,
+            "right": 23.223239902316596,
+            "right_minus_left": 0.9215357154872237,
+            "relative": 0.020242434865657216
+          },
+          "expected_right_at_fixed_cluster_totals": 446.2558942799796,
+          "right_minus_mesh_expectation": -0.2558942799796,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.5065320060750608,
+        "right": 0.5195767409310056,
+        "right_minus_left": 0.013044734855944817,
+        "relative": 0.012712819078880434
+      },
+      "projection": "silhouette_bounds",
+      "valid_patches": 35,
+      "core_pixels": 185757,
+      "visible_leaf_pixels": [
+        190120,
+        192049
+      ],
+      "before": {
+        "patch_correlation": 0.48171049509276936,
+        "ink_darkness": {
+          "left": 0.32576590675787154,
+          "right": 0.46680781855084247,
+          "right_minus_left": 0.14104191179297093,
+          "relative": 0.17795431174309237
+        },
+        "strokes": {
+          "left": 15121,
+          "right": 20313,
+          "per_10k_leaf_pixels": {
+            "left": 795.3397853986955,
+            "right": 1057.6988164478857,
+            "right_minus_left": 262.3590310491902,
+            "relative": 0.1415831439171021
+          },
+          "expected_right_at_fixed_cluster_totals": 20059.203666244906,
+          "right_minus_mesh_expectation": 253.79633375509366,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9725807795917524,
+        "ink_darkness": {
+          "left": 0.3112104324735938,
+          "right": 0.3327210602153565,
+          "right_minus_left": 0.02151062774176271,
+          "relative": 0.033405149439015513
+        },
+        "strokes": {
+          "left": 15639,
+          "right": 16434,
+          "per_10k_leaf_pixels": {
+            "left": 822.5857353250578,
+            "right": 855.7191133512802,
+            "right_minus_left": 33.13337802622232,
+            "relative": 0.01974216904178897
+          },
+          "expected_right_at_fixed_cluster_totals": 16318.858489358212,
+          "right_minus_mesh_expectation": 115.14151064178805,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_02",
+      "budget": "100",
+      "photo": {
+        "left": 0.6187259861171873,
+        "right": 0.5444738316091301,
+        "right_minus_left": -0.07425215450805722,
+        "relative": -0.06383439317691467
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 174462,
+      "visible_leaf_pixels": [
+        201967,
+        210102
+      ],
+      "before": {
+        "patch_correlation": -0.49109284618254756,
+        "ink_darkness": {
+          "left": 0.05867276422892877,
+          "right": 0.16497796858469616,
+          "right_minus_left": 0.10630520435576739,
+          "relative": 0.4753179344346473
+        },
+        "strokes": {
+          "left": 26,
+          "right": 49,
+          "per_10k_leaf_pixels": {
+            "left": 1.2873390207311095,
+            "right": 2.3322005502089462,
+            "right_minus_left": 1.0448615294778367,
+            "relative": 0.2886724979792025
+          },
+          "expected_right_at_fixed_cluster_totals": 49.11911271476565,
+          "right_minus_mesh_expectation": -0.11911271476564878,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.7350280818722995,
+        "ink_darkness": {
+          "left": 0.1543868043125026,
+          "right": 0.052918723967320926,
+          "right_minus_left": -0.10146808034518168,
+          "relative": -0.4894615266034721
+        },
+        "strokes": {
+          "left": 45,
+          "right": 30,
+          "per_10k_leaf_pixels": {
+            "left": 2.2280867666499975,
+            "right": 1.4278778878830283,
+            "right_minus_left": -0.8002088787669692,
+            "relative": -0.21887762995049506
+          },
+          "expected_right_at_fixed_cluster_totals": 29.59953476228366,
+          "right_minus_mesh_expectation": 0.4004652377163396,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_02",
+      "budget": "500",
+      "photo": {
+        "left": 0.6187259861171873,
+        "right": 0.5444738316091301,
+        "right_minus_left": -0.07425215450805722,
+        "relative": -0.06383439317691467
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 174462,
+      "visible_leaf_pixels": [
+        201967,
+        210102
+      ],
+      "before": {
+        "patch_correlation": -0.4390701009622763,
+        "ink_darkness": {
+          "left": 0.18040819486892623,
+          "right": 0.3150403969755911,
+          "right_minus_left": 0.13463220210666488,
+          "relative": 0.2717379851771088
+        },
+        "strokes": {
+          "left": 185,
+          "right": 247,
+          "per_10k_leaf_pixels": {
+            "left": 9.159912262894434,
+            "right": 11.756194610236932,
+            "right_minus_left": 2.5962823473424983,
+            "relative": 0.12412837451493701
+          },
+          "expected_right_at_fixed_cluster_totals": 248.2103092652826,
+          "right_minus_mesh_expectation": -1.2103092652826035,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8355515948248582,
+        "ink_darkness": {
+          "left": 0.26714019251344534,
+          "right": 0.15845327207494223,
+          "right_minus_left": -0.10868692043850312,
+          "relative": -0.2553773247989595
+        },
+        "strokes": {
+          "left": 236,
+          "right": 196,
+          "per_10k_leaf_pixels": {
+            "left": 11.685077265097764,
+            "right": 9.328802200835785,
+            "right_minus_left": -2.356275064261979,
+            "relative": -0.1121294651033776
+          },
+          "expected_right_at_fixed_cluster_totals": 195.3603727805966,
+          "right_minus_mesh_expectation": 0.6396272194033941,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_02",
+      "budget": "1000",
+      "photo": {
+        "left": 0.6187259861171873,
+        "right": 0.5444738316091301,
+        "right_minus_left": -0.07425215450805722,
+        "relative": -0.06383439317691467
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 174462,
+      "visible_leaf_pixels": [
+        201967,
+        210102
+      ],
+      "before": {
+        "patch_correlation": -0.464852291672865,
+        "ink_darkness": {
+          "left": 0.23612810166976692,
+          "right": 0.3792985694535772,
+          "right_minus_left": 0.1431704677838103,
+          "relative": 0.2326361116629539
+        },
+        "strokes": {
+          "left": 389,
+          "right": 481,
+          "per_10k_leaf_pixels": {
+            "left": 19.260572271707755,
+            "right": 22.89364213572455,
+            "right_minus_left": 3.6330698640167967,
+            "relative": 0.08618521101833751
+          },
+          "expected_right_at_fixed_cluster_totals": 478.6117271591434,
+          "right_minus_mesh_expectation": 2.3882728408565868,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8842370815698225,
+        "ink_darkness": {
+          "left": 0.3229303726711834,
+          "right": 0.20137666646061822,
+          "right_minus_left": -0.12155370621056519,
+          "relative": -0.23183687636894135
+        },
+        "strokes": {
+          "left": 447,
+          "right": 423,
+          "per_10k_leaf_pixels": {
+            "left": 22.132328548723308,
+            "right": 20.133078219150697,
+            "right_minus_left": -1.999250329572611,
+            "relative": -0.047302285307525865
+          },
+          "expected_right_at_fixed_cluster_totals": 421.8587514055799,
+          "right_minus_mesh_expectation": 1.1412485944201194,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_02",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.6187259861171873,
+        "right": 0.5444738316091301,
+        "right_minus_left": -0.07425215450805722,
+        "relative": -0.06383439317691467
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 174462,
+      "visible_leaf_pixels": [
+        201967,
+        210102
+      ],
+      "before": {
+        "patch_correlation": -0.4556589861483967,
+        "ink_darkness": {
+          "left": 0.29545851328866585,
+          "right": 0.4703450322690894,
+          "right_minus_left": 0.17488651898042357,
+          "relative": 0.2283699520521925
+        },
+        "strokes": {
+          "left": 16953,
+          "right": 22396,
+          "per_10k_leaf_pixels": {
+            "left": 839.3945545559424,
+            "right": 1065.9584392342767,
+            "right_minus_left": 226.56388467833438,
+            "relative": 0.11890913936511192
+          },
+          "expected_right_at_fixed_cluster_totals": 22294.81957248705,
+          "right_minus_mesh_expectation": 101.1804275129507,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8891136575473438,
+        "ink_darkness": {
+          "left": 0.3925359320799374,
+          "right": 0.2379762124551951,
+          "right_minus_left": -0.15455971962474233,
+          "relative": -0.24513361235681982
+        },
+        "strokes": {
+          "left": 20468,
+          "right": 15675,
+          "per_10k_leaf_pixels": {
+            "left": 1013.4328875509366,
+            "right": 746.0661964188822,
+            "right_minus_left": -267.36669113205437,
+            "relative": -0.15195614113581463
+          },
+          "expected_right_at_fixed_cluster_totals": 15756.672446007258,
+          "right_minus_mesh_expectation": -81.67244600725826,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_03",
+      "budget": "100",
+      "photo": {
+        "left": 0.6685293442488325,
+        "right": 0.5692113734533408,
+        "right_minus_left": -0.09931797079549165,
+        "relative": -0.08024133760410851
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 38,
+      "core_pixels": 205272,
+      "visible_leaf_pixels": [
+        253088,
+        236950
+      ],
+      "before": {
+        "patch_correlation": -0.3271462924934532,
+        "ink_darkness": {
+          "left": 0.06071668392816003,
+          "right": 0.19163528975646182,
+          "right_minus_left": 0.13091860582830178,
+          "relative": 0.5187936671021165
+        },
+        "strokes": {
+          "left": 28,
+          "right": 47,
+          "per_10k_leaf_pixels": {
+            "left": 1.1063345555696042,
+            "right": 1.9835408313990293,
+            "right_minus_left": 0.877206275829425,
+            "relative": 0.28389697511070855
+          },
+          "expected_right_at_fixed_cluster_totals": 46.79932059106892,
+          "right_minus_mesh_expectation": 0.20067940893108016,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9281590460316702,
+        "ink_darkness": {
+          "left": 0.12055044711410406,
+          "right": 0.055903091821303486,
+          "right_minus_left": -0.06464735529280058,
+          "relative": -0.36637040936008286
+        },
+        "strokes": {
+          "left": 46,
+          "right": 29,
+          "per_10k_leaf_pixels": {
+            "left": 1.817549627007207,
+            "right": 1.2238868959696139,
+            "right_minus_left": -0.593662731037593,
+            "relative": -0.19519155719763065
+          },
+          "expected_right_at_fixed_cluster_totals": 27.948351855666424,
+          "right_minus_mesh_expectation": 1.0516481443335763,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_03",
+      "budget": "500",
+      "photo": {
+        "left": 0.6685293442488325,
+        "right": 0.5692113734533408,
+        "right_minus_left": -0.09931797079549165,
+        "relative": -0.08024133760410851
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 38,
+      "core_pixels": 205272,
+      "visible_leaf_pixels": [
+        253088,
+        236950
+      ],
+      "before": {
+        "patch_correlation": -0.2450125322544132,
+        "ink_darkness": {
+          "left": 0.1734556116743125,
+          "right": 0.3388614801876251,
+          "right_minus_left": 0.16540586851331257,
+          "relative": 0.32285838427168306
+        },
+        "strokes": {
+          "left": 201,
+          "right": 231,
+          "per_10k_leaf_pixels": {
+            "left": 7.941901631053231,
+            "right": 9.748892171344165,
+            "right_minus_left": 1.8069905402909345,
+            "relative": 0.10214298806908582
+          },
+          "expected_right_at_fixed_cluster_totals": 233.52811708820505,
+          "right_minus_mesh_expectation": -2.5281170882050503,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9390110509926728,
+        "ink_darkness": {
+          "left": 0.2667668253089919,
+          "right": 0.15648735824827634,
+          "right_minus_left": -0.11027946706071554,
+          "relative": -0.26055139286247414
+        },
+        "strokes": {
+          "left": 253,
+          "right": 179,
+          "per_10k_leaf_pixels": {
+            "left": 9.996522948539639,
+            "right": 7.55433635788141,
+            "right_minus_left": -2.4421865906582285,
+            "relative": -0.13914911788762077
+          },
+          "expected_right_at_fixed_cluster_totals": 182.21850894883187,
+          "right_minus_mesh_expectation": -3.218508948831868,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_03",
+      "budget": "1000",
+      "photo": {
+        "left": 0.6685293442488325,
+        "right": 0.5692113734533408,
+        "right_minus_left": -0.09931797079549165,
+        "relative": -0.08024133760410851
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 38,
+      "core_pixels": 205272,
+      "visible_leaf_pixels": [
+        253088,
+        236950
+      ],
+      "before": {
+        "patch_correlation": -0.24374265387641017,
+        "ink_darkness": {
+          "left": 0.2250912901681779,
+          "right": 0.3863624731296753,
+          "right_minus_left": 0.16127118296149742,
+          "relative": 0.2637504135908614
+        },
+        "strokes": {
+          "left": 428,
+          "right": 442,
+          "per_10k_leaf_pixels": {
+            "left": 16.911113920849665,
+            "right": 18.653724414433423,
+            "right_minus_left": 1.7426104935837579,
+            "relative": 0.04899812779002436
+          },
+          "expected_right_at_fixed_cluster_totals": 442.79353486808657,
+          "right_minus_mesh_expectation": -0.7935348680865673,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9538598005912883,
+        "ink_darkness": {
+          "left": 0.3257781580013038,
+          "right": 0.19513047168976258,
+          "right_minus_left": -0.1306476863115412,
+          "relative": -0.2508072987560679
+        },
+        "strokes": {
+          "left": 505,
+          "right": 365,
+          "per_10k_leaf_pixels": {
+            "left": 19.953533948666077,
+            "right": 15.404093690652036,
+            "right_minus_left": -4.549440258014041,
+            "relative": -0.12866927341457174
+          },
+          "expected_right_at_fixed_cluster_totals": 367.89839708576454,
+          "right_minus_mesh_expectation": -2.898397085764543,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_03",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.6685293442488325,
+        "right": 0.5692113734533408,
+        "right_minus_left": -0.09931797079549165,
+        "relative": -0.08024133760410851
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 38,
+      "core_pixels": 205272,
+      "visible_leaf_pixels": [
+        253088,
+        236950
+      ],
+      "before": {
+        "patch_correlation": -0.22343287361348463,
+        "ink_darkness": {
+          "left": 0.2977736576035496,
+          "right": 0.49175203805519335,
+          "right_minus_left": 0.19397838045164373,
+          "relative": 0.24568976224364342
+        },
+        "strokes": {
+          "left": 19569,
+          "right": 24810,
+          "per_10k_leaf_pixels": {
+            "left": 773.2093184979137,
+            "right": 1047.056341000211,
+            "right_minus_left": 273.84702250229725,
+            "relative": 0.15044343723860676
+          },
+          "expected_right_at_fixed_cluster_totals": 24501.198630832845,
+          "right_minus_mesh_expectation": 308.8013691671549,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9679422915474643,
+        "ink_darkness": {
+          "left": 0.39181794516868035,
+          "right": 0.24000780669448504,
+          "right_minus_left": -0.1518101384741953,
+          "relative": -0.2402721605229425
+        },
+        "strokes": {
+          "left": 23896,
+          "right": 16116,
+          "per_10k_leaf_pixels": {
+            "left": 944.1775192818309,
+            "right": 680.1434901878033,
+            "right_minus_left": -264.0340290940276,
+            "relative": -0.1625503995544814
+          },
+          "expected_right_at_fixed_cluster_totals": 16198.389677950725,
+          "right_minus_mesh_expectation": -82.38967795072494,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_04",
+      "budget": "100",
+      "photo": {
+        "left": 0.6129119891370669,
+        "right": 0.5608617920767393,
+        "right_minus_left": -0.05205019706032765,
+        "relative": -0.0443443173577299
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 31,
+      "core_pixels": 104121,
+      "visible_leaf_pixels": [
+        158205,
+        132928
+      ],
+      "before": {
+        "patch_correlation": 0.2788149661845059,
+        "ink_darkness": {
+          "left": 0.08914490326005416,
+          "right": 0.1513843903527285,
+          "right_minus_left": 0.06223948709267434,
+          "relative": 0.2587605283241338
+        },
+        "strokes": {
+          "left": 32,
+          "right": 43,
+          "per_10k_leaf_pixels": {
+            "left": 2.0226920767358805,
+            "right": 3.2348338950409246,
+            "right_minus_left": 1.212141818305044,
+            "relative": 0.23055365295616317
+          },
+          "expected_right_at_fixed_cluster_totals": 42.32171077814121,
+          "right_minus_mesh_expectation": 0.6782892218587904,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8805998053174631,
+        "ink_darkness": {
+          "left": 0.12538747668930916,
+          "right": 0.06990083556403812,
+          "right_minus_left": -0.05548664112527105,
+          "relative": -0.2841267891817729
+        },
+        "strokes": {
+          "left": 45,
+          "right": 30,
+          "per_10k_leaf_pixels": {
+            "left": 2.8444107329098323,
+            "right": 2.256860857005296,
+            "right_minus_left": -0.5875498759045361,
+            "relative": -0.11517714074782506
+          },
+          "expected_right_at_fixed_cluster_totals": 30.041478681652954,
+          "right_minus_mesh_expectation": -0.04147868165295421,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_04",
+      "budget": "500",
+      "photo": {
+        "left": 0.6129119891370669,
+        "right": 0.5608617920767393,
+        "right_minus_left": -0.05205019706032765,
+        "relative": -0.0443443173577299
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 31,
+      "core_pixels": 104121,
+      "visible_leaf_pixels": [
+        158205,
+        132928
+      ],
+      "before": {
+        "patch_correlation": 0.3459107007522896,
+        "ink_darkness": {
+          "left": 0.21244721864996896,
+          "right": 0.30195694748487334,
+          "right_minus_left": 0.08950972883490438,
+          "relative": 0.17400661722370445
+        },
+        "strokes": {
+          "left": 221,
+          "right": 211,
+          "per_10k_leaf_pixels": {
+            "left": 13.969217154957176,
+            "right": 15.873254694270583,
+            "right_minus_left": 1.904037539313407,
+            "relative": 0.06380294329950681
+          },
+          "expected_right_at_fixed_cluster_totals": 209.47277570249335,
+          "right_minus_mesh_expectation": 1.527224297506649,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9269422929023873,
+        "ink_darkness": {
+          "left": 0.27087225217175326,
+          "right": 0.18918455203195306,
+          "right_minus_left": -0.0816877001398002,
+          "relative": -0.17756003039926804
+        },
+        "strokes": {
+          "left": 247,
+          "right": 185,
+          "per_10k_leaf_pixels": {
+            "left": 15.612654467305079,
+            "right": 13.917308618199327,
+            "right_minus_left": -1.6953458491057525,
+            "relative": -0.05741103855080536
+          },
+          "expected_right_at_fixed_cluster_totals": 187.07658207457953,
+          "right_minus_mesh_expectation": -2.076582074579534,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_04",
+      "budget": "1000",
+      "photo": {
+        "left": 0.6129119891370669,
+        "right": 0.5608617920767393,
+        "right_minus_left": -0.05205019706032765,
+        "relative": -0.0443443173577299
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 31,
+      "core_pixels": 104121,
+      "visible_leaf_pixels": [
+        158205,
+        132928
+      ],
+      "before": {
+        "patch_correlation": 0.3238785277223765,
+        "ink_darkness": {
+          "left": 0.28032642226302945,
+          "right": 0.3839863881408957,
+          "right_minus_left": 0.10365996587786624,
+          "relative": 0.15604089557574152
+        },
+        "strokes": {
+          "left": 453,
+          "right": 417,
+          "per_10k_leaf_pixels": {
+            "left": 28.63373471129231,
+            "right": 31.370365912373614,
+            "right_minus_left": 2.7366312010813054,
+            "relative": 0.045607403038084436
+          },
+          "expected_right_at_fixed_cluster_totals": 418.18430474621726,
+          "right_minus_mesh_expectation": -1.184304746217265,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9480513576176852,
+        "ink_darkness": {
+          "left": 0.33894362210215856,
+          "right": 0.2661796604235226,
+          "right_minus_left": -0.07276396167863597,
+          "relative": -0.120246508075068
+        },
+        "strokes": {
+          "left": 482,
+          "right": 388,
+          "per_10k_leaf_pixels": {
+            "left": 30.4667994058342,
+            "right": 29.18873375060183,
+            "right_minus_left": -1.2780656552323713,
+            "relative": -0.02142409241202943
+          },
+          "expected_right_at_fixed_cluster_totals": 387.05010762929675,
+          "right_minus_mesh_expectation": 0.9498923707032532,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_04",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.6129119891370669,
+        "right": 0.5608617920767393,
+        "right_minus_left": -0.05205019706032765,
+        "relative": -0.0443443173577299
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 31,
+      "core_pixels": 104121,
+      "visible_leaf_pixels": [
+        158205,
+        132928
+      ],
+      "before": {
+        "patch_correlation": 0.3123244277692157,
+        "ink_darkness": {
+          "left": 0.31076433418856214,
+          "right": 0.43300137249708376,
+          "right_minus_left": 0.12223703830852162,
+          "relative": 0.1643488496575513
+        },
+        "strokes": {
+          "left": 13707,
+          "right": 14928,
+          "per_10k_leaf_pixels": {
+            "left": 866.4075092443348,
+            "right": 1123.0139624458354,
+            "right_minus_left": 256.6064532015006,
+            "relative": 0.12898546479620188
+          },
+          "expected_right_at_fixed_cluster_totals": 14831.586584770184,
+          "right_minus_mesh_expectation": 96.41341522981566,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9334580412083452,
+        "ink_darkness": {
+          "left": 0.36051816108739326,
+          "right": 0.2936381350848182,
+          "right_minus_left": -0.06688002600257509,
+          "relative": -0.10223860321137754
+        },
+        "strokes": {
+          "left": 15187,
+          "right": 12064,
+          "per_10k_leaf_pixels": {
+            "left": 959.9570177933693,
+            "right": 907.558979297063,
+            "right_minus_left": -52.3980384963063,
+            "relative": -0.028057611596335356
+          },
+          "expected_right_at_fixed_cluster_totals": 12044.663108143342,
+          "right_minus_mesh_expectation": 19.33689185665753,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_05",
+      "budget": "100",
+      "photo": {
+        "left": 0.5927386320184164,
+        "right": 0.5301405929028596,
+        "right_minus_left": -0.06259803911555673,
+        "relative": -0.05574779346366963
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 147156,
+      "visible_leaf_pixels": [
+        181391,
+        195437
+      ],
+      "before": {
+        "patch_correlation": -0.057724320815024724,
+        "ink_darkness": {
+          "left": 0.07255382119141189,
+          "right": 0.19707549150878584,
+          "right_minus_left": 0.12452167031737395,
+          "relative": 0.4618254190182588
+        },
+        "strokes": {
+          "left": 27,
+          "right": 48,
+          "per_10k_leaf_pixels": {
+            "left": 1.4884972242283245,
+            "right": 2.456034425415863,
+            "right_minus_left": 0.9675372011875383,
+            "relative": 0.24528569856317772
+          },
+          "expected_right_at_fixed_cluster_totals": 46.42018610459019,
+          "right_minus_mesh_expectation": 1.5798138954098135,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8795785476206268,
+        "ink_darkness": {
+          "left": 0.1314028493817804,
+          "right": 0.06909861813655925,
+          "right_minus_left": -0.06230423124522115,
+          "relative": -0.31074202107534327
+        },
+        "strokes": {
+          "left": 46,
+          "right": 29,
+          "per_10k_leaf_pixels": {
+            "left": 2.5359582338704785,
+            "right": 1.483854132022084,
+            "right_minus_left": -1.0521041018483945,
+            "relative": -0.26172965454191904
+          },
+          "expected_right_at_fixed_cluster_totals": 29.534364358231645,
+          "right_minus_mesh_expectation": -0.5343643582316453,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_05",
+      "budget": "500",
+      "photo": {
+        "left": 0.5927386320184164,
+        "right": 0.5301405929028596,
+        "right_minus_left": -0.06259803911555673,
+        "relative": -0.05574779346366963
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 147156,
+      "visible_leaf_pixels": [
+        181391,
+        195437
+      ],
+      "before": {
+        "patch_correlation": 0.08922482467203052,
+        "ink_darkness": {
+          "left": 0.2136227135151562,
+          "right": 0.33824835085769844,
+          "right_minus_left": 0.12462563734254226,
+          "relative": 0.2258238298544727
+        },
+        "strokes": {
+          "left": 177,
+          "right": 255,
+          "per_10k_leaf_pixels": {
+            "left": 9.757926247719016,
+            "right": 13.047682885021771,
+            "right_minus_left": 3.289756637302755,
+            "relative": 0.14425208369373604
+          },
+          "expected_right_at_fixed_cluster_totals": 250.4832569893855,
+          "right_minus_mesh_expectation": 4.516743010614505,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9128367343208166,
+        "ink_darkness": {
+          "left": 0.279039003844835,
+          "right": 0.18969568686003102,
+          "right_minus_left": -0.08934331698480397,
+          "relative": -0.19060530137091575
+        },
+        "strokes": {
+          "left": 232,
+          "right": 200,
+          "per_10k_leaf_pixels": {
+            "left": 12.790050222998936,
+            "right": 10.233476772566096,
+            "right_minus_left": -2.5565734504328397,
+            "relative": -0.11104178134502618
+          },
+          "expected_right_at_fixed_cluster_totals": 202.2466819071377,
+          "right_minus_mesh_expectation": -2.246681907137713,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_05",
+      "budget": "1000",
+      "photo": {
+        "left": 0.5927386320184164,
+        "right": 0.5301405929028596,
+        "right_minus_left": -0.06259803911555673,
+        "relative": -0.05574779346366963
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 147156,
+      "visible_leaf_pixels": [
+        181391,
+        195437
+      ],
+      "before": {
+        "patch_correlation": 0.029650468228244752,
+        "ink_darkness": {
+          "left": 0.2708904750442773,
+          "right": 0.40370607612618786,
+          "right_minus_left": 0.13281560108191054,
+          "relative": 0.19688152993291702
+        },
+        "strokes": {
+          "left": 390,
+          "right": 480,
+          "per_10k_leaf_pixels": {
+            "left": 21.500515461075796,
+            "right": 24.56034425415863,
+            "right_minus_left": 3.0598287930828327,
+            "relative": 0.06643012770495049
+          },
+          "expected_right_at_fixed_cluster_totals": 478.7333037241338,
+          "right_minus_mesh_expectation": 1.2666962758661953,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9197922903444007,
+        "ink_darkness": {
+          "left": 0.3343569095112923,
+          "right": 0.2266660014685452,
+          "right_minus_left": -0.10769090804274711,
+          "relative": -0.19195456359288934
+        },
+        "strokes": {
+          "left": 443,
+          "right": 427,
+          "per_10k_leaf_pixels": {
+            "left": 24.422380382709175,
+            "right": 21.848472909428615,
+            "right_minus_left": -2.57390747328056,
+            "relative": -0.055626972276258214
+          },
+          "expected_right_at_fixed_cluster_totals": 423.3073081128019,
+          "right_minus_mesh_expectation": 3.692691887198123,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_05",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.5927386320184164,
+        "right": 0.5301405929028596,
+        "right_minus_left": -0.06259803911555673,
+        "relative": -0.05574779346366963
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 36,
+      "core_pixels": 147156,
+      "visible_leaf_pixels": [
+        181391,
+        195437
+      ],
+      "before": {
+        "patch_correlation": -0.026560908044052367,
+        "ink_darkness": {
+          "left": 0.33103602085878614,
+          "right": 0.5205177139635045,
+          "right_minus_left": 0.1894816931047184,
+          "relative": 0.22251290242331098
+        },
+        "strokes": {
+          "left": 15598,
+          "right": 22645,
+          "per_10k_leaf_pixels": {
+            "left": 859.9103593893853,
+            "right": 1158.685407573796,
+            "right_minus_left": 298.7750481844107,
+            "relative": 0.14801133197356015
+          },
+          "expected_right_at_fixed_cluster_totals": 22387.23358291698,
+          "right_minus_mesh_expectation": 257.7664170830212,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9236783660603514,
+        "ink_darkness": {
+          "left": 0.39050907814360103,
+          "right": 0.268361302487149,
+          "right_minus_left": -0.12214777565645202,
+          "relative": -0.185389690062433
+        },
+        "strokes": {
+          "left": 18090,
+          "right": 14778,
+          "per_10k_leaf_pixels": {
+            "left": 997.2931402329774,
+            "right": 756.1515987249088,
+            "right_minus_left": -241.1415415080686,
+            "relative": -0.13752446036673202
+          },
+          "expected_right_at_fixed_cluster_totals": 14752.915835540258,
+          "right_minus_mesh_expectation": 25.08416445974217,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_06",
+      "budget": "100",
+      "photo": {
+        "left": 0.6116300653566472,
+        "right": 0.6469324608229687,
+        "right_minus_left": 0.03530239546632152,
+        "relative": 0.028049774828019423
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 27,
+      "core_pixels": 72966,
+      "visible_leaf_pixels": [
+        129651,
+        123935
+      ],
+      "before": {
+        "patch_correlation": 0.3029635441318775,
+        "ink_darkness": {
+          "left": 0.09032212778298418,
+          "right": 0.20327711020957123,
+          "right_minus_left": 0.11295498242658705,
+          "relative": 0.3847250530992563
+        },
+        "strokes": {
+          "left": 28,
+          "right": 47,
+          "per_10k_leaf_pixels": {
+            "left": 2.1596439672659677,
+            "right": 3.792310485335055,
+            "right_minus_left": 1.6326665180690871,
+            "relative": 0.2743076297157494
+          },
+          "expected_right_at_fixed_cluster_totals": 44.823070236498154,
+          "right_minus_mesh_expectation": 2.176929763501846,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.6898331194550048,
+        "ink_darkness": {
+          "left": 0.09251958197080018,
+          "right": 0.13324142267462113,
+          "right_minus_left": 0.040721840703820955,
+          "relative": 0.1803758836375591
+        },
+        "strokes": {
+          "left": 36,
+          "right": 39,
+          "per_10k_leaf_pixels": {
+            "left": 2.77668510077053,
+            "right": 3.1468108282567475,
+            "right_minus_left": 0.3701257274862173,
+            "relative": 0.06248433896484457
+          },
+          "expected_right_at_fixed_cluster_totals": 38.29015997334024,
+          "right_minus_mesh_expectation": 0.7098400266597622,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_06",
+      "budget": "500",
+      "photo": {
+        "left": 0.6116300653566472,
+        "right": 0.6469324608229687,
+        "right_minus_left": 0.03530239546632152,
+        "relative": 0.028049774828019423
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 27,
+      "core_pixels": 72966,
+      "visible_leaf_pixels": [
+        129651,
+        123935
+      ],
+      "before": {
+        "patch_correlation": 0.3618291841200147,
+        "ink_darkness": {
+          "left": 0.20354516869820327,
+          "right": 0.36540684799200074,
+          "right_minus_left": 0.16186167929379747,
+          "relative": 0.28449091407638266
+        },
+        "strokes": {
+          "left": 204,
+          "right": 228,
+          "per_10k_leaf_pixels": {
+            "left": 15.734548904366337,
+            "right": 18.396740226731755,
+            "right_minus_left": 2.662191322365418,
+            "relative": 0.0779985576325569
+          },
+          "expected_right_at_fixed_cluster_totals": 221.5899086603823,
+          "right_minus_mesh_expectation": 6.410091339617708,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8546789954269494,
+        "ink_darkness": {
+          "left": 0.22953657761367346,
+          "right": 0.2959457156818091,
+          "right_minus_left": 0.06640913806813564,
+          "relative": 0.12637749913828836
+        },
+        "strokes": {
+          "left": 211,
+          "right": 221,
+          "per_10k_leaf_pixels": {
+            "left": 16.27445989618283,
+            "right": 17.831928026788237,
+            "right_minus_left": 1.5574681306054075,
+            "relative": 0.04566499783333649
+          },
+          "expected_right_at_fixed_cluster_totals": 223.49838890611923,
+          "right_minus_mesh_expectation": -2.4983889061192315,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_06",
+      "budget": "1000",
+      "photo": {
+        "left": 0.6116300653566472,
+        "right": 0.6469324608229687,
+        "right_minus_left": 0.03530239546632152,
+        "relative": 0.028049774828019423
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 27,
+      "core_pixels": 72966,
+      "visible_leaf_pixels": [
+        129651,
+        123935
+      ],
+      "before": {
+        "patch_correlation": 0.3762054137890958,
+        "ink_darkness": {
+          "left": 0.2890697047660684,
+          "right": 0.4387367013564493,
+          "right_minus_left": 0.1496669965903809,
+          "relative": 0.2056412190540491
+        },
+        "strokes": {
+          "left": 431,
+          "right": 439,
+          "per_10k_leaf_pixels": {
+            "left": 33.24309106755829,
+            "right": 35.42179368217211,
+            "right_minus_left": 2.178702614613819,
+            "relative": 0.0317295022420084
+          },
+          "expected_right_at_fixed_cluster_totals": 439.52130720289887,
+          "right_minus_mesh_expectation": -0.5213072028988677,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8106013946468653,
+        "ink_darkness": {
+          "left": 0.28414547251623234,
+          "right": 0.3570275214295096,
+          "right_minus_left": 0.07288204891327726,
+          "relative": 0.11366986694926949
+        },
+        "strokes": {
+          "left": 438,
+          "right": 432,
+          "per_10k_leaf_pixels": {
+            "left": 33.78300205937478,
+            "right": 34.85698148222859,
+            "right_minus_left": 1.0739794228538102,
+            "relative": 0.015646557114962895
+          },
+          "expected_right_at_fixed_cluster_totals": 434.8812354454708,
+          "right_minus_mesh_expectation": -2.881235445470793,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_06",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.6116300653566472,
+        "right": 0.6469324608229687,
+        "right_minus_left": 0.03530239546632152,
+        "relative": 0.028049774828019423
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 27,
+      "core_pixels": 72966,
+      "visible_leaf_pixels": [
+        129651,
+        123935
+      ],
+      "before": {
+        "patch_correlation": 0.42392125217016313,
+        "ink_darkness": {
+          "left": 0.3007046027348791,
+          "right": 0.48839367555974605,
+          "right_minus_left": 0.18768907282486696,
+          "relative": 0.23785259452155286
+        },
+        "strokes": {
+          "left": 11163,
+          "right": 15276,
+          "per_10k_leaf_pixels": {
+            "left": 861.0037716639285,
+            "right": 1232.5815951910276,
+            "right_minus_left": 371.5778235270991,
+            "relative": 0.17748396096467464
+          },
+          "expected_right_at_fixed_cluster_totals": 15258.453866060801,
+          "right_minus_mesh_expectation": 17.546133939198626,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8580030838063865,
+        "ink_darkness": {
+          "left": 0.29814401517363764,
+          "right": 0.3760831122560766,
+          "right_minus_left": 0.07793909708243896,
+          "relative": 0.11559768794761796
+        },
+        "strokes": {
+          "left": 11097,
+          "right": 12545,
+          "per_10k_leaf_pixels": {
+            "left": 855.9131823125159,
+            "right": 1012.2241497559204,
+            "right_minus_left": 156.31096744340448,
+            "relative": 0.08367209667093055
+          },
+          "expected_right_at_fixed_cluster_totals": 12635.664503806533,
+          "right_minus_mesh_expectation": -90.6645038065326,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_07",
+      "budget": "100",
+      "photo": {
+        "left": 0.6820087385844366,
+        "right": 0.7298842582119326,
+        "right_minus_left": 0.04787551962749603,
+        "relative": 0.0339087450225528
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 64188,
+      "visible_leaf_pixels": [
+        106659,
+        100237
+      ],
+      "before": {
+        "patch_correlation": 0.5187949925805381,
+        "ink_darkness": {
+          "left": 0.08070746281043292,
+          "right": 0.17729636254700049,
+          "right_minus_left": 0.09658889973656756,
+          "relative": 0.37437002960229454
+        },
+        "strokes": {
+          "left": 26,
+          "right": 49,
+          "per_10k_leaf_pixels": {
+            "left": 2.4376752079055684,
+            "right": 4.888414457735168,
+            "right_minus_left": 2.4507392498295997,
+            "relative": 0.3345221477869066
+          },
+          "expected_right_at_fixed_cluster_totals": 46.15649661501202,
+          "right_minus_mesh_expectation": 2.843503384987983,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8448026078570771,
+        "ink_darkness": {
+          "left": 0.06519875238479898,
+          "right": 0.1412003013860504,
+          "right_minus_left": 0.0760015490012514,
+          "relative": 0.36822624722703756
+        },
+        "strokes": {
+          "left": 32,
+          "right": 43,
+          "per_10k_leaf_pixels": {
+            "left": 3.0002156404991607,
+            "right": 4.289833095563514,
+            "right_minus_left": 1.2896174550643535,
+            "relative": 0.17690107456824364
+          },
+          "expected_right_at_fixed_cluster_totals": 41.18927548274401,
+          "right_minus_mesh_expectation": 1.8107245172559914,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_07",
+      "budget": "500",
+      "photo": {
+        "left": 0.6820087385844366,
+        "right": 0.7298842582119326,
+        "right_minus_left": 0.04787551962749603,
+        "relative": 0.0339087450225528
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 64188,
+      "visible_leaf_pixels": [
+        106659,
+        100237
+      ],
+      "before": {
+        "patch_correlation": 0.503824804128056,
+        "ink_darkness": {
+          "left": 0.24409989663498322,
+          "right": 0.36566944848362803,
+          "right_minus_left": 0.12156955184864482,
+          "relative": 0.19936973352603898
+        },
+        "strokes": {
+          "left": 188,
+          "right": 244,
+          "per_10k_leaf_pixels": {
+            "left": 17.62626688793257,
+            "right": 24.342308728313895,
+            "right_minus_left": 6.716041840381326,
+            "relative": 0.16002548911337075
+          },
+          "expected_right_at_fixed_cluster_totals": 243.17901154145196,
+          "right_minus_mesh_expectation": 0.8209884585480438,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8913302279289655,
+        "ink_darkness": {
+          "left": 0.19653388401271157,
+          "right": 0.29726321309682274,
+          "right_minus_left": 0.10072932908411117,
+          "relative": 0.20398930992858252
+        },
+        "strokes": {
+          "left": 220,
+          "right": 212,
+          "per_10k_leaf_pixels": {
+            "left": 20.62648252843173,
+            "right": 21.149874796731744,
+            "right_minus_left": 0.5233922683000145,
+            "relative": 0.012528432391226117
+          },
+          "expected_right_at_fixed_cluster_totals": 207.5944622288828,
+          "right_minus_mesh_expectation": 4.405537771117196,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_07",
+      "budget": "1000",
+      "photo": {
+        "left": 0.6820087385844366,
+        "right": 0.7298842582119326,
+        "right_minus_left": 0.04787551962749603,
+        "relative": 0.0339087450225528
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 64188,
+      "visible_leaf_pixels": [
+        106659,
+        100237
+      ],
+      "before": {
+        "patch_correlation": 0.5585644338203885,
+        "ink_darkness": {
+          "left": 0.3187575496715361,
+          "right": 0.4599627531605002,
+          "right_minus_left": 0.14120520348896415,
+          "relative": 0.1813298086301738
+        },
+        "strokes": {
+          "left": 424,
+          "right": 446,
+          "per_10k_leaf_pixels": {
+            "left": 39.752857236613885,
+            "right": 44.49454792142622,
+            "right_minus_left": 4.741690684812333,
+            "relative": 0.05628292854738225
+          },
+          "expected_right_at_fixed_cluster_totals": 442.07862361577463,
+          "right_minus_mesh_expectation": 3.9213763842253684,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9140969198809474,
+        "ink_darkness": {
+          "left": 0.25929077107399195,
+          "right": 0.35851106291784823,
+          "right_minus_left": 0.09922029184385628,
+          "relative": 0.16060213224483041
+        },
+        "strokes": {
+          "left": 419,
+          "right": 451,
+          "per_10k_leaf_pixels": {
+            "left": 39.28407354278589,
+            "right": 44.99336572323593,
+            "right_minus_left": 5.709292180450042,
+            "relative": 0.06774401583831535
+          },
+          "expected_right_at_fixed_cluster_totals": 445.9168999472339,
+          "right_minus_mesh_expectation": 5.083100052766099,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_07",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.6820087385844366,
+        "right": 0.7298842582119326,
+        "right_minus_left": 0.04787551962749603,
+        "relative": 0.0339087450225528
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 64188,
+      "visible_leaf_pixels": [
+        106659,
+        100237
+      ],
+      "before": {
+        "patch_correlation": 0.5163592641430721,
+        "ink_darkness": {
+          "left": 0.31576001129967207,
+          "right": 0.5186793974982519,
+          "right_minus_left": 0.2029193861985798,
+          "relative": 0.24318049226713928
+        },
+        "strokes": {
+          "left": 9885,
+          "right": 13079,
+          "per_10k_leaf_pixels": {
+            "left": 926.7853626979439,
+            "right": 1304.807605973842,
+            "right_minus_left": 378.0222432758982,
+            "relative": 0.16939569562315476
+          },
+          "expected_right_at_fixed_cluster_totals": 12957.706242438217,
+          "right_minus_mesh_expectation": 121.29375756178342,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9121744874903709,
+        "ink_darkness": {
+          "left": 0.2612947411398645,
+          "right": 0.3816829509375102,
+          "right_minus_left": 0.1203882097976457,
+          "relative": 0.1872354379958153
+        },
+        "strokes": {
+          "left": 9355,
+          "right": 11018,
+          "per_10k_leaf_pixels": {
+            "left": 877.0942911521765,
+            "right": 1099.1949080678792,
+            "right_minus_left": 222.10061691570263,
+            "relative": 0.11238264976773381
+          },
+          "expected_right_at_fixed_cluster_totals": 10982.322191100451,
+          "right_minus_mesh_expectation": 35.677808899548836,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_08",
+      "budget": "100",
+      "photo": {
+        "left": 0.5014823766032992,
+        "right": 0.5192651219736523,
+        "right_minus_left": 0.01778274537035307,
+        "relative": 0.017421297034912575
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 201966,
+      "visible_leaf_pixels": [
+        226663,
+        238038
+      ],
+      "before": {
+        "patch_correlation": 0.40832831841243583,
+        "ink_darkness": {
+          "left": 0.061208483776258246,
+          "right": 0.1582346179688916,
+          "right_minus_left": 0.09702613419263335,
+          "relative": 0.4421471143135527
+        },
+        "strokes": {
+          "left": 27,
+          "right": 48,
+          "per_10k_leaf_pixels": {
+            "left": 1.191195739931087,
+            "right": 2.01648476293701,
+            "right_minus_left": 0.8252890230059231,
+            "relative": 0.2572852945510015
+          },
+          "expected_right_at_fixed_cluster_totals": 48.462194815958306,
+          "right_minus_mesh_expectation": -0.4621948159583056,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8707024553941393,
+        "ink_darkness": {
+          "left": 0.10369283714799643,
+          "right": 0.09957844538100541,
+          "right_minus_left": -0.004114391766991021,
+          "relative": -0.02024089047799459
+        },
+        "strokes": {
+          "left": 37,
+          "right": 38,
+          "per_10k_leaf_pixels": {
+            "left": 1.6323793473129713,
+            "right": 1.5963837706584663,
+            "right_minus_left": -0.035995576654505035,
+            "relative": -0.011148410502508551
+          },
+          "expected_right_at_fixed_cluster_totals": 37.04886831847062,
+          "right_minus_mesh_expectation": 0.9511316815293824,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_08",
+      "budget": "500",
+      "photo": {
+        "left": 0.5014823766032992,
+        "right": 0.5192651219736523,
+        "right_minus_left": 0.01778274537035307,
+        "relative": 0.017421297034912575
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 201966,
+      "visible_leaf_pixels": [
+        226663,
+        238038
+      ],
+      "before": {
+        "patch_correlation": 0.47899956999222815,
+        "ink_darkness": {
+          "left": 0.19168061389071994,
+          "right": 0.32738715856271644,
+          "right_minus_left": 0.1357065446719965,
+          "relative": 0.2614428247597865
+        },
+        "strokes": {
+          "left": 184,
+          "right": 248,
+          "per_10k_leaf_pixels": {
+            "left": 8.117778375826667,
+            "right": 10.418504608507885,
+            "right_minus_left": 2.3007262326812175,
+            "relative": 0.12412015044362536
+          },
+          "expected_right_at_fixed_cluster_totals": 247.99498645898197,
+          "right_minus_mesh_expectation": 0.00501354101803031,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9214872124589086,
+        "ink_darkness": {
+          "left": 0.22346597977831958,
+          "right": 0.22874857498706927,
+          "right_minus_left": 0.005282595208749685,
+          "relative": 0.011681612529013627
+        },
+        "strokes": {
+          "left": 222,
+          "right": 210,
+          "per_10k_leaf_pixels": {
+            "left": 9.794276083877827,
+            "right": 8.822120837849418,
+            "right_minus_left": -0.9721552460284091,
+            "relative": -0.05222037594685168
+          },
+          "expected_right_at_fixed_cluster_totals": 210.7983985620035,
+          "right_minus_mesh_expectation": -0.7983985620035128,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_08",
+      "budget": "1000",
+      "photo": {
+        "left": 0.5014823766032992,
+        "right": 0.5192651219736523,
+        "right_minus_left": 0.01778274537035307,
+        "relative": 0.017421297034912575
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 201966,
+      "visible_leaf_pixels": [
+        226663,
+        238038
+      ],
+      "before": {
+        "patch_correlation": 0.49602857690565394,
+        "ink_darkness": {
+          "left": 0.23294585092800554,
+          "right": 0.3932676347981552,
+          "right_minus_left": 0.16032178387014964,
+          "relative": 0.25601777592547303
+        },
+        "strokes": {
+          "left": 392,
+          "right": 478,
+          "per_10k_leaf_pixels": {
+            "left": 17.294397409369857,
+            "right": 20.080827430914393,
+            "right_minus_left": 2.786430021544536,
+            "relative": 0.07455286311859802
+          },
+          "expected_right_at_fixed_cluster_totals": 469.18179480326296,
+          "right_minus_mesh_expectation": 8.81820519673704,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9381050090376062,
+        "ink_darkness": {
+          "left": 0.27757724042301146,
+          "right": 0.27973504236301383,
+          "right_minus_left": 0.0021578019400023685,
+          "relative": 0.003871800436938936
+        },
+        "strokes": {
+          "left": 438,
+          "right": 432,
+          "per_10k_leaf_pixels": {
+            "left": 19.323842003326526,
+            "right": 18.14836286643309,
+            "right_minus_left": -1.1754791368934363,
+            "relative": -0.03136936139677379
+          },
+          "expected_right_at_fixed_cluster_totals": 438.17597039757527,
+          "right_minus_mesh_expectation": -6.17597039757527,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_08",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.5014823766032992,
+        "right": 0.5192651219736523,
+        "right_minus_left": 0.01778274537035307,
+        "relative": 0.017421297034912575
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 201966,
+      "visible_leaf_pixels": [
+        226663,
+        238038
+      ],
+      "before": {
+        "patch_correlation": 0.5070624189558162,
+        "ink_darkness": {
+          "left": 0.31644342437132705,
+          "right": 0.4974729926039244,
+          "right_minus_left": 0.18102956823259736,
+          "relative": 0.22241788524840858
+        },
+        "strokes": {
+          "left": 17950,
+          "right": 25714,
+          "per_10k_leaf_pixels": {
+            "left": 791.924575250482,
+            "right": 1080.2476915450475,
+            "right_minus_left": 288.32311629456547,
+            "relative": 0.15400458676170253
+          },
+          "expected_right_at_fixed_cluster_totals": 25363.862020626093,
+          "right_minus_mesh_expectation": 350.137979373907,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9503657822336633,
+        "ink_darkness": {
+          "left": 0.3247386342406843,
+          "right": 0.33042949276201744,
+          "right_minus_left": 0.005690858521333164,
+          "relative": 0.008686104049914652
+        },
+        "strokes": {
+          "left": 18913,
+          "right": 19522,
+          "per_10k_leaf_pixels": {
+            "left": 834.4105566413574,
+            "right": 820.1211571261731,
+            "right_minus_left": -14.2893995151843,
+            "relative": -0.00863652198158592
+          },
+          "expected_right_at_fixed_cluster_totals": 19229.4984868524,
+          "right_minus_mesh_expectation": 292.5015131475993,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_2",
+      "budget": "100",
+      "photo": {
+        "left": 0.7495232553994863,
+        "right": 0.757370692170098,
+        "right_minus_left": 0.007847436770611727,
+        "relative": 0.005207690151830909
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 15,
+      "core_pixels": 30849,
+      "visible_leaf_pixels": [
+        125012,
+        144114
+      ],
+      "before": {
+        "patch_correlation": -0.028278556340848218,
+        "ink_darkness": {
+          "left": 0.046528761616197116,
+          "right": 0.1437492901158935,
+          "right_minus_left": 0.09722052849969637,
+          "relative": 0.510939268164159
+        },
+        "strokes": {
+          "left": 23,
+          "right": 52,
+          "per_10k_leaf_pixels": {
+            "left": 1.8398233769558123,
+            "right": 3.608254576238256,
+            "right_minus_left": 1.7684311992824435,
+            "relative": 0.32459726429678887
+          },
+          "expected_right_at_fixed_cluster_totals": 51.03329789499575,
+          "right_minus_mesh_expectation": 0.9667021050042521,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.5131107378011329,
+        "ink_darkness": {
+          "left": 0.09935886820279943,
+          "right": 0.136726280142255,
+          "right_minus_left": 0.03736741193945556,
+          "relative": 0.1582793843721188
+        },
+        "strokes": {
+          "left": 28,
+          "right": 47,
+          "per_10k_leaf_pixels": {
+            "left": 2.2397849806418586,
+            "right": 3.2613070208307313,
+            "right_minus_left": 1.0215220401888727,
+            "relative": 0.18569441120334307
+          },
+          "expected_right_at_fixed_cluster_totals": 45.93133599035154,
+          "right_minus_mesh_expectation": 1.068664009648458,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_2",
+      "budget": "500",
+      "photo": {
+        "left": 0.7495232553994863,
+        "right": 0.757370692170098,
+        "right_minus_left": 0.007847436770611727,
+        "relative": 0.005207690151830909
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 15,
+      "core_pixels": 30849,
+      "visible_leaf_pixels": [
+        125012,
+        144114
+      ],
+      "before": {
+        "patch_correlation": -0.06876829917483743,
+        "ink_darkness": {
+          "left": 0.14829874447370872,
+          "right": 0.3213955032391698,
+          "right_minus_left": 0.1730967587654611,
+          "relative": 0.3685307188843287
+        },
+        "strokes": {
+          "left": 171,
+          "right": 261,
+          "per_10k_leaf_pixels": {
+            "left": 13.678686846062778,
+            "right": 18.110662392272783,
+            "right_minus_left": 4.431975546210005,
+            "relative": 0.13941699507536243
+          },
+          "expected_right_at_fixed_cluster_totals": 259.6881230474968,
+          "right_minus_mesh_expectation": 1.3118769525032121,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8074607193856916,
+        "ink_darkness": {
+          "left": 0.253035745031367,
+          "right": 0.3056252284190122,
+          "right_minus_left": 0.052589483387645186,
+          "relative": 0.09413487944726864
+        },
+        "strokes": {
+          "left": 192,
+          "right": 240,
+          "per_10k_leaf_pixels": {
+            "left": 15.358525581544171,
+            "right": 16.65348265956118,
+            "right_minus_left": 1.2949570780170099,
+            "relative": 0.04045222868442871
+          },
+          "expected_right_at_fixed_cluster_totals": 239.49067894876927,
+          "right_minus_mesh_expectation": 0.509321051230728,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_2",
+      "budget": "1000",
+      "photo": {
+        "left": 0.7495232553994863,
+        "right": 0.757370692170098,
+        "right_minus_left": 0.007847436770611727,
+        "relative": 0.005207690151830909
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 15,
+      "core_pixels": 30849,
+      "visible_leaf_pixels": [
+        125012,
+        144114
+      ],
+      "before": {
+        "patch_correlation": -0.049810010466008726,
+        "ink_darkness": {
+          "left": 0.227062775147008,
+          "right": 0.37613062556348775,
+          "right_minus_left": 0.14906785041647974,
+          "relative": 0.24713110296116328
+        },
+        "strokes": {
+          "left": 380,
+          "right": 490,
+          "per_10k_leaf_pixels": {
+            "left": 30.397081880139506,
+            "right": 34.00086042993741,
+            "right_minus_left": 3.603778549797905,
+            "relative": 0.05596108230361873
+          },
+          "expected_right_at_fixed_cluster_totals": 488.28871020149126,
+          "right_minus_mesh_expectation": 1.7112897985087443,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.790920975910811,
+        "ink_darkness": {
+          "left": 0.2991493666984362,
+          "right": 0.3900126187481788,
+          "right_minus_left": 0.09086325204974255,
+          "relative": 0.1318460013299459
+        },
+        "strokes": {
+          "left": 395,
+          "right": 475,
+          "per_10k_leaf_pixels": {
+            "left": 31.596966691197647,
+            "right": 32.96001776371484,
+            "right_minus_left": 1.363051072517191,
+            "relative": 0.021113921042411225
+          },
+          "expected_right_at_fixed_cluster_totals": 478.9804626807822,
+          "right_minus_mesh_expectation": -3.980462680782182,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_2",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.7495232553994863,
+        "right": 0.757370692170098,
+        "right_minus_left": 0.007847436770611727,
+        "relative": 0.005207690151830909
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 15,
+      "core_pixels": 30849,
+      "visible_leaf_pixels": [
+        125012,
+        144114
+      ],
+      "before": {
+        "patch_correlation": -0.14158754585245323,
+        "ink_darkness": {
+          "left": 0.25523461678090953,
+          "right": 0.4309628091951383,
+          "right_minus_left": 0.17572819241422877,
+          "relative": 0.25608984493678744
+        },
+        "strokes": {
+          "left": 9911,
+          "right": 16798,
+          "per_10k_leaf_pixels": {
+            "left": 792.8038908264807,
+            "right": 1165.6050071471197,
+            "right_minus_left": 372.80111632063904,
+            "relative": 0.19035918224553758
+          },
+          "expected_right_at_fixed_cluster_totals": 16693.079726899246,
+          "right_minus_mesh_expectation": 104.92027310075355,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.798034615416791,
+        "ink_darkness": {
+          "left": 0.32993521857682867,
+          "right": 0.4082049109780246,
+          "right_minus_left": 0.07826969240119591,
+          "relative": 0.106036359855408
+        },
+        "strokes": {
+          "left": 10573,
+          "right": 15161,
+          "per_10k_leaf_pixels": {
+            "left": 845.7588071545132,
+            "right": 1052.014377506696,
+            "right_minus_left": 206.25557035218287,
+            "relative": 0.10868294062707165
+          },
+          "expected_right_at_fixed_cluster_totals": 15172.824008481013,
+          "right_minus_mesh_expectation": -11.824008481013152,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_3",
+      "budget": "100",
+      "photo": {
+        "left": 0.7142045142055042,
+        "right": 0.6958033450373009,
+        "right_minus_left": -0.018401169168203335,
+        "relative": -0.013050401845337962
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70215,
+      "visible_leaf_pixels": [
+        129733,
+        103012
+      ],
+      "before": {
+        "patch_correlation": 0.1617941132337356,
+        "ink_darkness": {
+          "left": 0.06640858836460675,
+          "right": 0.17387001713728611,
+          "right_minus_left": 0.10746142877267936,
+          "relative": 0.44723677560977354
+        },
+        "strokes": {
+          "left": 26,
+          "right": 49,
+          "per_10k_leaf_pixels": {
+            "left": 2.0041161462388137,
+            "right": 4.756727371568361,
+            "right_minus_left": 2.752611225329547,
+            "relative": 0.40714020640760734
+          },
+          "expected_right_at_fixed_cluster_totals": 46.79456926560647,
+          "right_minus_mesh_expectation": 2.2054307343935307,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8666272165054888,
+        "ink_darkness": {
+          "left": 0.11626908775570068,
+          "right": 0.08258003204275798,
+          "right_minus_left": -0.0336890557129427,
+          "relative": -0.16942019027837726
+        },
+        "strokes": {
+          "left": 51,
+          "right": 24,
+          "per_10k_leaf_pixels": {
+            "left": 3.9311509022376727,
+            "right": 2.3298256513804216,
+            "right_minus_left": -1.601325250857251,
+            "relative": -0.2557628569830495
+          },
+          "expected_right_at_fixed_cluster_totals": 26.01417092054422,
+          "right_minus_mesh_expectation": -2.0141709205442204,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_3",
+      "budget": "500",
+      "photo": {
+        "left": 0.7142045142055042,
+        "right": 0.6958033450373009,
+        "right_minus_left": -0.018401169168203335,
+        "relative": -0.013050401845337962
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70215,
+      "visible_leaf_pixels": [
+        129733,
+        103012
+      ],
+      "before": {
+        "patch_correlation": 0.14322422537739493,
+        "ink_darkness": {
+          "left": 0.211142427008476,
+          "right": 0.34447317998351096,
+          "right_minus_left": 0.13333075297503497,
+          "relative": 0.2399694164403806
+        },
+        "strokes": {
+          "left": 219,
+          "right": 213,
+          "per_10k_leaf_pixels": {
+            "left": 16.880824462550006,
+            "right": 20.677202656001242,
+            "right_minus_left": 3.796378193451236,
+            "relative": 0.10108034113368189
+          },
+          "expected_right_at_fixed_cluster_totals": 212.62269739001795,
+          "right_minus_mesh_expectation": 0.3773026099820527,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9047815772260192,
+        "ink_darkness": {
+          "left": 0.26904933610295895,
+          "right": 0.21308099735254077,
+          "right_minus_left": -0.05596833875041818,
+          "relative": -0.11608549569840333
+        },
+        "strokes": {
+          "left": 251,
+          "right": 181,
+          "per_10k_leaf_pixels": {
+            "left": 19.347428950228547,
+            "right": 17.57076845416068,
+            "right_minus_left": -1.7766604960678656,
+            "relative": -0.04812424822932002
+          },
+          "expected_right_at_fixed_cluster_totals": 182.82578234282488,
+          "right_minus_mesh_expectation": -1.8257823428248798,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_3",
+      "budget": "1000",
+      "photo": {
+        "left": 0.7142045142055042,
+        "right": 0.6958033450373009,
+        "right_minus_left": -0.018401169168203335,
+        "relative": -0.013050401845337962
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70215,
+      "visible_leaf_pixels": [
+        129733,
+        103012
+      ],
+      "before": {
+        "patch_correlation": 0.22553629481857568,
+        "ink_darkness": {
+          "left": 0.2795543479297277,
+          "right": 0.4095767605323647,
+          "right_minus_left": 0.13002241260263697,
+          "relative": 0.18867587169704622
+        },
+        "strokes": {
+          "left": 457,
+          "right": 413,
+          "per_10k_leaf_pixels": {
+            "left": 35.22619533965915,
+            "right": 40.09241641750476,
+            "right_minus_left": 4.8662210778456085,
+            "relative": 0.06460848075021457
+          },
+          "expected_right_at_fixed_cluster_totals": 404.5113732144541,
+          "right_minus_mesh_expectation": 8.488626785545875,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9290396100024718,
+        "ink_darkness": {
+          "left": 0.3356065937102186,
+          "right": 0.27355250147088295,
+          "right_minus_left": -0.06205409223933567,
+          "relative": -0.10186844903117984
+        },
+        "strokes": {
+          "left": 495,
+          "right": 375,
+          "per_10k_leaf_pixels": {
+            "left": 38.15528816877741,
+            "right": 36.40352580281909,
+            "right_minus_left": -1.7517623659583208,
+            "relative": -0.023495040661801064
+          },
+          "expected_right_at_fixed_cluster_totals": 372.1197633708333,
+          "right_minus_mesh_expectation": 2.8802366291666885,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_3",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.7142045142055042,
+        "right": 0.6958033450373009,
+        "right_minus_left": -0.018401169168203335,
+        "relative": -0.013050401845337962
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70215,
+      "visible_leaf_pixels": [
+        129733,
+        103012
+      ],
+      "before": {
+        "patch_correlation": 0.18132948244878724,
+        "ink_darkness": {
+          "left": 0.2936818000049971,
+          "right": 0.467063405334596,
+          "right_minus_left": 0.1733816053295989,
+          "relative": 0.22791021765586042
+        },
+        "strokes": {
+          "left": 11074,
+          "right": 13331,
+          "per_10k_leaf_pixels": {
+            "left": 853.5993155172547,
+            "right": 1294.1210732730167,
+            "right_minus_left": 440.521757755762,
+            "relative": 0.20511131712256594
+          },
+          "expected_right_at_fixed_cluster_totals": 13210.354396511208,
+          "right_minus_mesh_expectation": 120.6456034887924,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9213506817227506,
+        "ink_darkness": {
+          "left": 0.3508947908390658,
+          "right": 0.2807906088406734,
+          "right_minus_left": -0.07010418199839236,
+          "relative": -0.11097958261174752
+        },
+        "strokes": {
+          "left": 13507,
+          "right": 9414,
+          "per_10k_leaf_pixels": {
+            "left": 1041.1383379710637,
+            "right": 913.8741117539704,
+            "right_minus_left": -127.26422621709332,
+            "relative": -0.0650963763606685
+          },
+          "expected_right_at_fixed_cluster_totals": 9458.489714636475,
+          "right_minus_mesh_expectation": -44.48971463647467,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_4",
+      "budget": "100",
+      "photo": {
+        "left": 0.7972426560255332,
+        "right": 0.6788244772527737,
+        "right_minus_left": -0.11841817877275951,
+        "relative": -0.08022546949457224
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 130562,
+      "visible_leaf_pixels": [
+        228315,
+        211732
+      ],
+      "before": {
+        "patch_correlation": 0.14498423893526352,
+        "ink_darkness": {
+          "left": 0.09438070205345432,
+          "right": 0.1237808175235079,
+          "right_minus_left": 0.029400115470053584,
+          "relative": 0.13476306695637
+        },
+        "strokes": {
+          "left": 33,
+          "right": 42,
+          "per_10k_leaf_pixels": {
+            "left": 1.4453715261809343,
+            "right": 1.9836396954640771,
+            "right_minus_left": 0.5382681692831428,
+            "relative": 0.15697474708902162
+          },
+          "expected_right_at_fixed_cluster_totals": 44.099178798287575,
+          "right_minus_mesh_expectation": -2.099178798287575,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.908036342960746,
+        "ink_darkness": {
+          "left": 0.18679058077857028,
+          "right": 0.05304962792172546,
+          "right_minus_left": -0.1337409528568448,
+          "relative": -0.5576252354915496
+        },
+        "strokes": {
+          "left": 55,
+          "right": 20,
+          "per_10k_leaf_pixels": {
+            "left": 2.40895254363489,
+            "right": 0.9445903311733701,
+            "right_minus_left": -1.46436221246152,
+            "relative": -0.4366612466659593
+          },
+          "expected_right_at_fixed_cluster_totals": 22.108951173256955,
+          "right_minus_mesh_expectation": -2.108951173256955,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_4",
+      "budget": "500",
+      "photo": {
+        "left": 0.7972426560255332,
+        "right": 0.6788244772527737,
+        "right_minus_left": -0.11841817877275951,
+        "relative": -0.08022546949457224
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 130562,
+      "visible_leaf_pixels": [
+        228315,
+        211732
+      ],
+      "before": {
+        "patch_correlation": -0.10536773727978221,
+        "ink_darkness": {
+          "left": 0.20419984520953804,
+          "right": 0.31115831586275855,
+          "right_minus_left": 0.1069584706532205,
+          "relative": 0.2075420139474922
+        },
+        "strokes": {
+          "left": 200,
+          "right": 232,
+          "per_10k_leaf_pixels": {
+            "left": 8.759827431399602,
+            "right": 10.957247841611093,
+            "right_minus_left": 2.1974204102114907,
+            "relative": 0.111447584379788
+          },
+          "expected_right_at_fixed_cluster_totals": 232.8294474759894,
+          "right_minus_mesh_expectation": -0.8294474759894115,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9724147615089721,
+        "ink_darkness": {
+          "left": 0.3578206883090573,
+          "right": 0.14161723205720284,
+          "right_minus_left": -0.21620345625185444,
+          "relative": -0.43289355380405
+        },
+        "strokes": {
+          "left": 280,
+          "right": 152,
+          "per_10k_leaf_pixels": {
+            "left": 12.263758403959441,
+            "right": 7.178886516917613,
+            "right_minus_left": -5.084871887041828,
+            "relative": -0.26153190102144036
+          },
+          "expected_right_at_fixed_cluster_totals": 152.95210708419387,
+          "right_minus_mesh_expectation": -0.9521070841938695,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_4",
+      "budget": "1000",
+      "photo": {
+        "left": 0.7972426560255332,
+        "right": 0.6788244772527737,
+        "right_minus_left": -0.11841817877275951,
+        "relative": -0.08022546949457224
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 130562,
+      "visible_leaf_pixels": [
+        228315,
+        211732
+      ],
+      "before": {
+        "patch_correlation": -0.06979926860388307,
+        "ink_darkness": {
+          "left": 0.2687083962846634,
+          "right": 0.3702762546022157,
+          "right_minus_left": 0.10156785831755227,
+          "relative": 0.1589519531910213
+        },
+        "strokes": {
+          "left": 425,
+          "right": 445,
+          "per_10k_leaf_pixels": {
+            "left": 18.614633291724154,
+            "right": 21.017134868607485,
+            "right_minus_left": 2.4025015768833313,
+            "relative": 0.06062060030135247
+          },
+          "expected_right_at_fixed_cluster_totals": 444.37120992302636,
+          "right_minus_mesh_expectation": 0.6287900769736439,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9565016136854019,
+        "ink_darkness": {
+          "left": 0.419836602871658,
+          "right": 0.20518248175109854,
+          "right_minus_left": -0.21465412112055948,
+          "relative": -0.3434361068352313
+        },
+        "strokes": {
+          "left": 511,
+          "right": 359,
+          "per_10k_leaf_pixels": {
+            "left": 22.38135908722598,
+            "right": 16.955396444561995,
+            "right_minus_left": -5.425962642663986,
+            "relative": -0.13793620163409953
+          },
+          "expected_right_at_fixed_cluster_totals": 357.6430255306072,
+          "right_minus_mesh_expectation": 1.35697446939281,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_4",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.7972426560255332,
+        "right": 0.6788244772527737,
+        "right_minus_left": -0.11841817877275951,
+        "relative": -0.08022546949457224
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 29,
+      "core_pixels": 130562,
+      "visible_leaf_pixels": [
+        228315,
+        211732
+      ],
+      "before": {
+        "patch_correlation": -0.11292380292055369,
+        "ink_darkness": {
+          "left": 0.3356831319851641,
+          "right": 0.47989314517913345,
+          "right_minus_left": 0.14421001319396937,
+          "relative": 0.17681977422808032
+        },
+        "strokes": {
+          "left": 18132,
+          "right": 23067,
+          "per_10k_leaf_pixels": {
+            "left": 794.1659549306879,
+            "right": 1089.4432584588064,
+            "right_minus_left": 295.2773035281185,
+            "relative": 0.1567614457548636
+          },
+          "expected_right_at_fixed_cluster_totals": 22884.547567627927,
+          "right_minus_mesh_expectation": 182.4524323720725,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9722566439843242,
+        "ink_darkness": {
+          "left": 0.5012104523491719,
+          "right": 0.24988430884462323,
+          "right_minus_left": -0.25132614350454874,
+          "relative": -0.3346130960960096
+        },
+        "strokes": {
+          "left": 23536,
+          "right": 14192,
+          "per_10k_leaf_pixels": {
+            "left": 1030.8564921271052,
+            "right": 670.2812990006234,
+            "right_minus_left": -360.57519312648174,
+            "relative": -0.21196119150785958
+          },
+          "expected_right_at_fixed_cluster_totals": 14340.091016428647,
+          "right_minus_mesh_expectation": -148.09101642864698,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_5",
+      "budget": "100",
+      "photo": {
+        "left": 0.5288574076314776,
+        "right": 0.4668919588747815,
+        "right_minus_left": -0.06196544875669607,
+        "relative": -0.06222996553250287
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 32,
+      "core_pixels": 146269,
+      "visible_leaf_pixels": [
+        235988,
+        244106
+      ],
+      "before": {
+        "patch_correlation": -0.4012061222977177,
+        "ink_darkness": {
+          "left": 0.11197073620009616,
+          "right": 0.13946610766506753,
+          "right_minus_left": 0.02749537146497137,
+          "relative": 0.10935299315050313
+        },
+        "strokes": {
+          "left": 29,
+          "right": 46,
+          "per_10k_leaf_pixels": {
+            "left": 1.2288760445446378,
+            "right": 1.8844272570112983,
+            "right_minus_left": 0.6555512124666605,
+            "relative": 0.21056451908782403
+          },
+          "expected_right_at_fixed_cluster_totals": 44.454159358164944,
+          "right_minus_mesh_expectation": 1.5458406418350563,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.7856255430791828,
+        "ink_darkness": {
+          "left": 0.11867609550668141,
+          "right": 0.0682232687717255,
+          "right_minus_left": -0.05045282673495591,
+          "relative": -0.26994648660121146
+        },
+        "strokes": {
+          "left": 41,
+          "right": 34,
+          "per_10k_leaf_pixels": {
+            "left": 1.7373764767700053,
+            "right": 1.3928375377909596,
+            "right_minus_left": -0.34453893897904564,
+            "relative": -0.11006881234840095
+          },
+          "expected_right_at_fixed_cluster_totals": 33.18756329825344,
+          "right_minus_mesh_expectation": 0.812436701746563,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_5",
+      "budget": "500",
+      "photo": {
+        "left": 0.5288574076314776,
+        "right": 0.4668919588747815,
+        "right_minus_left": -0.06196544875669607,
+        "relative": -0.06222996553250287
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 32,
+      "core_pixels": 146269,
+      "visible_leaf_pixels": [
+        235988,
+        244106
+      ],
+      "before": {
+        "patch_correlation": -0.6154867349865655,
+        "ink_darkness": {
+          "left": 0.22506296868455222,
+          "right": 0.30322755836076704,
+          "right_minus_left": 0.07816458967621481,
+          "relative": 0.14795758332707995
+        },
+        "strokes": {
+          "left": 193,
+          "right": 239,
+          "per_10k_leaf_pixels": {
+            "left": 8.178381951624658,
+            "right": 9.790828574471746,
+            "right_minus_left": 1.612446622847088,
+            "relative": 0.08973386006610345
+          },
+          "expected_right_at_fixed_cluster_totals": 239.11160481982074,
+          "right_minus_mesh_expectation": -0.11160481982074089,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8808214948244428,
+        "ink_darkness": {
+          "left": 0.24649780864163795,
+          "right": 0.15784892896887454,
+          "right_minus_left": -0.08864887967276341,
+          "relative": -0.21923975496039383
+        },
+        "strokes": {
+          "left": 230,
+          "right": 202,
+          "per_10k_leaf_pixels": {
+            "left": 9.746258284319541,
+            "right": 8.275093606875702,
+            "right_minus_left": -1.4711646774438396,
+            "relative": -0.08163453476332215
+          },
+          "expected_right_at_fixed_cluster_totals": 199.78758999850746,
+          "right_minus_mesh_expectation": 2.212410001492543,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_5",
+      "budget": "1000",
+      "photo": {
+        "left": 0.5288574076314776,
+        "right": 0.4668919588747815,
+        "right_minus_left": -0.06196544875669607,
+        "relative": -0.06222996553250287
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 32,
+      "core_pixels": 146269,
+      "visible_leaf_pixels": [
+        235988,
+        244106
+      ],
+      "before": {
+        "patch_correlation": -0.5667446697939706,
+        "ink_darkness": {
+          "left": 0.2749465238224121,
+          "right": 0.3801933858926907,
+          "right_minus_left": 0.10524686207027861,
+          "relative": 0.16064791735256484
+        },
+        "strokes": {
+          "left": 413,
+          "right": 457,
+          "per_10k_leaf_pixels": {
+            "left": 17.500889875756393,
+            "right": 18.7213751403079,
+            "right_minus_left": 1.220485264551506,
+            "relative": 0.03369433866187634
+          },
+          "expected_right_at_fixed_cluster_totals": 453.9463412474469,
+          "right_minus_mesh_expectation": 3.0536587525530763,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8702421017676534,
+        "ink_darkness": {
+          "left": 0.29482387602492377,
+          "right": 0.19745571706992676,
+          "right_minus_left": -0.09736815895499701,
+          "relative": -0.19779036206409736
+        },
+        "strokes": {
+          "left": 442,
+          "right": 428,
+          "per_10k_leaf_pixels": {
+            "left": 18.72976592030103,
+            "right": 17.53336665219208,
+            "right_minus_left": -1.1963992681089515,
+            "relative": -0.03299216540979318
+          },
+          "expected_right_at_fixed_cluster_totals": 428.76249990515754,
+          "right_minus_mesh_expectation": -0.7624999051575401,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_5",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.5288574076314776,
+        "right": 0.4668919588747815,
+        "right_minus_left": -0.06196544875669607,
+        "relative": -0.06222996553250287
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 32,
+      "core_pixels": 146269,
+      "visible_leaf_pixels": [
+        235988,
+        244106
+      ],
+      "before": {
+        "patch_correlation": -0.5452103476035673,
+        "ink_darkness": {
+          "left": 0.37441176727501857,
+          "right": 0.4927060590631334,
+          "right_minus_left": 0.11829429178811485,
+          "relative": 0.13642239635145426
+        },
+        "strokes": {
+          "left": 21170,
+          "right": 25520,
+          "per_10k_leaf_pixels": {
+            "left": 897.0795125175856,
+            "right": 1045.4474695419203,
+            "right_minus_left": 148.36795702433471,
+            "relative": 0.07637883972506372
+          },
+          "expected_right_at_fixed_cluster_totals": 25432.973097429,
+          "right_minus_mesh_expectation": 87.02690257100039,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.9169740313470516,
+        "ink_darkness": {
+          "left": 0.35870187950040067,
+          "right": 0.24455245584437427,
+          "right_minus_left": -0.1141494236560264,
+          "relative": -0.1892227158065713
+        },
+        "strokes": {
+          "left": 20039,
+          "right": 16958,
+          "per_10k_leaf_pixels": {
+            "left": 849.1533467803448,
+            "right": 694.6982048782087,
+            "right_minus_left": -154.45514190213612,
+            "relative": -0.10004533255558515
+          },
+          "expected_right_at_fixed_cluster_totals": 17042.52275135756,
+          "right_minus_mesh_expectation": -84.52275135755917,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_6",
+      "budget": "100",
+      "photo": {
+        "left": 0.7029156220947022,
+        "right": 0.763480519230607,
+        "right_minus_left": 0.06056489713590485,
+        "relative": 0.04130186613909602
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70049,
+      "visible_leaf_pixels": [
+        114828,
+        136977
+      ],
+      "before": {
+        "patch_correlation": 0.32159524820334356,
+        "ink_darkness": {
+          "left": 0.03216314428456775,
+          "right": 0.18971278241597442,
+          "right_minus_left": 0.15754963813140666,
+          "relative": 0.7100799103097184
+        },
+        "strokes": {
+          "left": 19,
+          "right": 56,
+          "per_10k_leaf_pixels": {
+            "left": 1.6546486919566656,
+            "right": 4.088277594048636,
+            "right_minus_left": 2.43362890209197,
+            "relative": 0.4237611247113478
+          },
+          "expected_right_at_fixed_cluster_totals": 54.98528202437771,
+          "right_minus_mesh_expectation": 1.0147179756222897,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.7570603924383952,
+        "ink_darkness": {
+          "left": 0.05805001374855594,
+          "right": 0.18732256253047966,
+          "right_minus_left": 0.12927254878192374,
+          "relative": 0.526841877532867
+        },
+        "strokes": {
+          "left": 27,
+          "right": 48,
+          "per_10k_leaf_pixels": {
+            "left": 2.351342878043683,
+            "right": 3.5042379377559736,
+            "right_minus_left": 1.1528950597122907,
+            "relative": 0.19688825002662824
+          },
+          "expected_right_at_fixed_cluster_totals": 47.65343421093911,
+          "right_minus_mesh_expectation": 0.34656578906088953,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_6",
+      "budget": "500",
+      "photo": {
+        "left": 0.7029156220947022,
+        "right": 0.763480519230607,
+        "right_minus_left": 0.06056489713590485,
+        "relative": 0.04130186613909602
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70049,
+      "visible_leaf_pixels": [
+        114828,
+        136977
+      ],
+      "before": {
+        "patch_correlation": 0.3637090130249185,
+        "ink_darkness": {
+          "left": 0.16357709352989838,
+          "right": 0.3682647820904902,
+          "right_minus_left": 0.2046876885605918,
+          "relative": 0.38486568648214387
+        },
+        "strokes": {
+          "left": 165,
+          "right": 267,
+          "per_10k_leaf_pixels": {
+            "left": 14.369317588044728,
+            "right": 19.492323528767603,
+            "right_minus_left": 5.123005940722875,
+            "relative": 0.15129231105633859
+          },
+          "expected_right_at_fixed_cluster_totals": 262.1280707791674,
+          "right_minus_mesh_expectation": 4.871929220832612,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8658663524437875,
+        "ink_darkness": {
+          "left": 0.17625516290433718,
+          "right": 0.3344576487713571,
+          "right_minus_left": 0.1582024858670199,
+          "relative": 0.3097679992556745
+        },
+        "strokes": {
+          "left": 191,
+          "right": 241,
+          "per_10k_leaf_pixels": {
+            "left": 16.633573692827532,
+            "right": 17.59419464581645,
+            "right_minus_left": 0.9606209529889185,
+            "relative": 0.02806554442827504
+          },
+          "expected_right_at_fixed_cluster_totals": 242.71186680816422,
+          "right_minus_mesh_expectation": -1.711866808164217,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_6",
+      "budget": "1000",
+      "photo": {
+        "left": 0.7029156220947022,
+        "right": 0.763480519230607,
+        "right_minus_left": 0.06056489713590485,
+        "relative": 0.04130186613909602
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70049,
+      "visible_leaf_pixels": [
+        114828,
+        136977
+      ],
+      "before": {
+        "patch_correlation": 0.31902395597156413,
+        "ink_darkness": {
+          "left": 0.21043772453511528,
+          "right": 0.43064283489839666,
+          "right_minus_left": 0.2202051103632814,
+          "relative": 0.3434905443987643
+        },
+        "strokes": {
+          "left": 391,
+          "right": 479,
+          "per_10k_leaf_pixels": {
+            "left": 34.05092834500296,
+            "right": 34.96937442052315,
+            "right_minus_left": 0.918446075520194,
+            "relative": 0.013306897227621762
+          },
+          "expected_right_at_fixed_cluster_totals": 484.6825485589773,
+          "right_minus_mesh_expectation": -5.682548558977317,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.897049398093209,
+        "ink_darkness": {
+          "left": 0.23994677488093044,
+          "right": 0.40022865572870536,
+          "right_minus_left": 0.16028188084777492,
+          "relative": 0.2503718093259832
+        },
+        "strokes": {
+          "left": 388,
+          "right": 482,
+          "per_10k_leaf_pixels": {
+            "left": 33.78966802522033,
+            "right": 35.1883892916329,
+            "right_minus_left": 1.398721266412572,
+            "relative": 0.020277771233647456
+          },
+          "expected_right_at_fixed_cluster_totals": 488.41530313617983,
+          "right_minus_mesh_expectation": -6.41530313617983,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_6",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.7029156220947022,
+        "right": 0.763480519230607,
+        "right_minus_left": 0.06056489713590485,
+        "relative": 0.04130186613909602
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 30,
+      "core_pixels": 70049,
+      "visible_leaf_pixels": [
+        114828,
+        136977
+      ],
+      "before": {
+        "patch_correlation": 0.3039274686106526,
+        "ink_darkness": {
+          "left": 0.22755159048184234,
+          "right": 0.4814667694048798,
+          "right_minus_left": 0.2539151789230375,
+          "relative": 0.3581221492820085
+        },
+        "strokes": {
+          "left": 8946,
+          "right": 16627,
+          "per_10k_leaf_pixels": {
+            "left": 779.0782735918069,
+            "right": 1213.853420647262,
+            "right_minus_left": 434.77514705545514,
+            "relative": 0.21815857929915594
+          },
+          "expected_right_at_fixed_cluster_totals": 16396.563207151932,
+          "right_minus_mesh_expectation": 230.43679284806785,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8992872608026986,
+        "ink_darkness": {
+          "left": 0.24690072554643874,
+          "right": 0.42365354756836576,
+          "right_minus_left": 0.17675282202192702,
+          "relative": 0.26359211939831373
+        },
+        "strokes": {
+          "left": 9133,
+          "right": 14279,
+          "per_10k_leaf_pixels": {
+            "left": 795.3635001915909,
+            "right": 1042.4377815253656,
+            "right_minus_left": 247.0742813337747,
+            "relative": 0.1344401507343312
+          },
+          "expected_right_at_fixed_cluster_totals": 14173.835870675002,
+          "right_minus_mesh_expectation": 105.1641293249977,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_7",
+      "budget": "100",
+      "photo": {
+        "left": 0.7197384993093433,
+        "right": 0.6750484089231154,
+        "right_minus_left": -0.044690090386227954,
+        "relative": -0.03204080144605128
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 24,
+      "core_pixels": 72674,
+      "visible_leaf_pixels": [
+        179796,
+        167007
+      ],
+      "before": {
+        "patch_correlation": -0.22672990410962454,
+        "ink_darkness": {
+          "left": 0.05015946187120049,
+          "right": 0.14024960406436685,
+          "right_minus_left": 0.09009014219316636,
+          "relative": 0.473139982860123
+        },
+        "strokes": {
+          "left": 29,
+          "right": 46,
+          "per_10k_leaf_pixels": {
+            "left": 1.6129391087677145,
+            "right": 2.754375565096074,
+            "right_minus_left": 1.1414364563283594,
+            "relative": 0.26135887646459055
+          },
+          "expected_right_at_fixed_cluster_totals": 45.54846749347606,
+          "right_minus_mesh_expectation": 0.4515325065239395,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.6819862228266167,
+        "ink_darkness": {
+          "left": 0.21513184131187546,
+          "right": 0.09027037425740765,
+          "right_minus_left": -0.12486146705446781,
+          "relative": -0.4088427021451713
+        },
+        "strokes": {
+          "left": 46,
+          "right": 29,
+          "per_10k_leaf_pixels": {
+            "left": 2.5584551380453404,
+            "right": 1.7364541606040464,
+            "right_minus_left": -0.822000977441294,
+            "relative": -0.19138960110281894
+          },
+          "expected_right_at_fixed_cluster_totals": 28.590591883199433,
+          "right_minus_mesh_expectation": 0.40940811680056655,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_7",
+      "budget": "500",
+      "photo": {
+        "left": 0.7197384993093433,
+        "right": 0.6750484089231154,
+        "right_minus_left": -0.044690090386227954,
+        "relative": -0.03204080144605128
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 24,
+      "core_pixels": 72674,
+      "visible_leaf_pixels": [
+        179796,
+        167007
+      ],
+      "before": {
+        "patch_correlation": -0.3494634395800729,
+        "ink_darkness": {
+          "left": 0.1823070364479013,
+          "right": 0.27743178014493686,
+          "right_minus_left": 0.09512474369703555,
+          "relative": 0.20691040274130598
+        },
+        "strokes": {
+          "left": 203,
+          "right": 229,
+          "per_10k_leaf_pixels": {
+            "left": 11.290573761374002,
+            "right": 13.712000095804367,
+            "right_minus_left": 2.4214263344303646,
+            "relative": 0.09684708255486907
+          },
+          "expected_right_at_fixed_cluster_totals": 234.7268167484929,
+          "right_minus_mesh_expectation": -5.726816748492894,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8156966662527474,
+        "ink_darkness": {
+          "left": 0.34340990871102145,
+          "right": 0.21238490317184025,
+          "right_minus_left": -0.1310250055391812,
+          "relative": -0.23574348435407091
+        },
+        "strokes": {
+          "left": 242,
+          "right": 190,
+          "per_10k_leaf_pixels": {
+            "left": 13.45969876971679,
+            "right": 11.376768638440305,
+            "right_minus_left": -2.082930131276484,
+            "relative": -0.08386579689639691
+          },
+          "expected_right_at_fixed_cluster_totals": 194.0529022095287,
+          "right_minus_mesh_expectation": -4.052902209528696,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_7",
+      "budget": "1000",
+      "photo": {
+        "left": 0.7197384993093433,
+        "right": 0.6750484089231154,
+        "right_minus_left": -0.044690090386227954,
+        "relative": -0.03204080144605128
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 24,
+      "core_pixels": 72674,
+      "visible_leaf_pixels": [
+        179796,
+        167007
+      ],
+      "before": {
+        "patch_correlation": -0.4310220627152502,
+        "ink_darkness": {
+          "left": 0.23357721557180758,
+          "right": 0.34183342283125684,
+          "right_minus_left": 0.10825620725944926,
+          "relative": 0.18813730583760568
+        },
+        "strokes": {
+          "left": 434,
+          "right": 436,
+          "per_10k_leaf_pixels": {
+            "left": 24.13846804155821,
+            "right": 26.1066901387367,
+            "right_minus_left": 1.96822209717849,
+            "relative": 0.039172373388017025
+          },
+          "expected_right_at_fixed_cluster_totals": 441.2808059095761,
+          "right_minus_mesh_expectation": -5.280805909576088,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.7847888902900908,
+        "ink_darkness": {
+          "left": 0.38060235150060284,
+          "right": 0.26508576554556756,
+          "right_minus_left": -0.11551658595503528,
+          "relative": -0.17890461804297877
+        },
+        "strokes": {
+          "left": 457,
+          "right": 413,
+          "per_10k_leaf_pixels": {
+            "left": 25.417695610580882,
+            "right": 24.729502356188664,
+            "right_minus_left": -0.6881932543922176,
+            "relative": -0.013723463768568974
+          },
+          "expected_right_at_fixed_cluster_totals": 411.776668004135,
+          "right_minus_mesh_expectation": 1.22333199586501,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_7",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.7197384993093433,
+        "right": 0.6750484089231154,
+        "right_minus_left": -0.044690090386227954,
+        "relative": -0.03204080144605128
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 24,
+      "core_pixels": 72674,
+      "visible_leaf_pixels": [
+        179796,
+        167007
+      ],
+      "before": {
+        "patch_correlation": -0.4803322932200346,
+        "ink_darkness": {
+          "left": 0.26950452092619404,
+          "right": 0.4177534257677101,
+          "right_minus_left": 0.14824890484151604,
+          "relative": 0.21571071757653199
+        },
+        "strokes": {
+          "left": 15678,
+          "right": 18639,
+          "per_10k_leaf_pixels": {
+            "left": 871.9882533538009,
+            "right": 1116.0610034309939,
+            "right_minus_left": 244.07275007719295,
+            "relative": 0.12276997123900421
+          },
+          "expected_right_at_fixed_cluster_totals": 18564.692401959386,
+          "right_minus_mesh_expectation": 74.30759804061381,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8349712018773857,
+        "ink_darkness": {
+          "left": 0.4489294027559189,
+          "right": 0.3028971131094074,
+          "right_minus_left": -0.1460322896465115,
+          "relative": -0.19423668434789557
+        },
+        "strokes": {
+          "left": 17047,
+          "right": 14414,
+          "per_10k_leaf_pixels": {
+            "left": 948.1301030056286,
+            "right": 863.0775955498872,
+            "right_minus_left": -85.05250745574142,
+            "relative": -0.04695900283748405
+          },
+          "expected_right_at_fixed_cluster_totals": 14490.7657556455,
+          "right_minus_mesh_expectation": -76.76575564549967,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_8",
+      "budget": "100",
+      "photo": {
+        "left": 0.717183109144234,
+        "right": 0.7764127833090051,
+        "right_minus_left": 0.059229674164771096,
+        "relative": 0.03965575592705069
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 147016,
+      "visible_leaf_pixels": [
+        210750,
+        164030
+      ],
+      "before": {
+        "patch_correlation": 0.5838043142295553,
+        "ink_darkness": {
+          "left": 0.08984582772006103,
+          "right": 0.1442331546301822,
+          "right_minus_left": 0.05438732691012116,
+          "relative": 0.23234604988475013
+        },
+        "strokes": {
+          "left": 33,
+          "right": 42,
+          "per_10k_leaf_pixels": {
+            "left": 1.5658362989323844,
+            "right": 2.56050722428824,
+            "right_minus_left": 0.9946709253558554,
+            "relative": 0.24105383368069935
+          },
+          "expected_right_at_fixed_cluster_totals": 42.17987594536672,
+          "right_minus_mesh_expectation": -0.17987594536671736,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.797094914827499,
+        "ink_darkness": {
+          "left": 0.0813078670219882,
+          "right": 0.11005669044752885,
+          "right_minus_left": 0.02874882342554065,
+          "relative": 0.15023065820388465
+        },
+        "strokes": {
+          "left": 34,
+          "right": 41,
+          "per_10k_leaf_pixels": {
+            "left": 1.6132858837485171,
+            "right": 2.4995427665670915,
+            "right_minus_left": 0.8862568828185744,
+            "relative": 0.2154859728354025
+          },
+          "expected_right_at_fixed_cluster_totals": 40.40120566809932,
+          "right_minus_mesh_expectation": 0.5987943319006774,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_8",
+      "budget": "500",
+      "photo": {
+        "left": 0.717183109144234,
+        "right": 0.7764127833090051,
+        "right_minus_left": 0.059229674164771096,
+        "relative": 0.03965575592705069
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 147016,
+      "visible_leaf_pixels": [
+        210750,
+        164030
+      ],
+      "before": {
+        "patch_correlation": 0.5220110708942822,
+        "ink_darkness": {
+          "left": 0.2248144008810154,
+          "right": 0.304654374751917,
+          "right_minus_left": 0.07983997387090158,
+          "relative": 0.15079260108485162
+        },
+        "strokes": {
+          "left": 219,
+          "right": 213,
+          "per_10k_leaf_pixels": {
+            "left": 10.391459074733095,
+            "right": 12.985429494604645,
+            "right_minus_left": 2.5939704198715496,
+            "relative": 0.11096303137937386
+          },
+          "expected_right_at_fixed_cluster_totals": 212.67396015310658,
+          "right_minus_mesh_expectation": 0.3260398468934227,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8348776914046563,
+        "ink_darkness": {
+          "left": 0.1951501960211279,
+          "right": 0.2673477184175875,
+          "right_minus_left": 0.07219752239645957,
+          "relative": 0.1561034550481769
+        },
+        "strokes": {
+          "left": 218,
+          "right": 214,
+          "per_10k_leaf_pixels": {
+            "left": 10.344009489916964,
+            "right": 13.046393952325793,
+            "right_minus_left": 2.70238446240883,
+            "relative": 0.11553389701386507
+          },
+          "expected_right_at_fixed_cluster_totals": 216.35813065842876,
+          "right_minus_mesh_expectation": -2.358130658428763,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_8",
+      "budget": "1000",
+      "photo": {
+        "left": 0.717183109144234,
+        "right": 0.7764127833090051,
+        "right_minus_left": 0.059229674164771096,
+        "relative": 0.03965575592705069
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 147016,
+      "visible_leaf_pixels": [
+        210750,
+        164030
+      ],
+      "before": {
+        "patch_correlation": 0.5763629553815417,
+        "ink_darkness": {
+          "left": 0.29317573218161413,
+          "right": 0.3787510813517596,
+          "right_minus_left": 0.08557534917014548,
+          "relative": 0.1273581399738188
+        },
+        "strokes": {
+          "left": 457,
+          "right": 413,
+          "per_10k_leaf_pixels": {
+            "left": 21.684460260972717,
+            "right": 25.17832103883436,
+            "right_minus_left": 3.4938607778616415,
+            "relative": 0.07455513055252709
+          },
+          "expected_right_at_fixed_cluster_totals": 415.08192482319095,
+          "right_minus_mesh_expectation": -2.0819248231909455,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8726255286920078,
+        "ink_darkness": {
+          "left": 0.23882545918018308,
+          "right": 0.32488714048711975,
+          "right_minus_left": 0.08606168130693667,
+          "relative": 0.15266943005660927
+        },
+        "strokes": {
+          "left": 446,
+          "right": 424,
+          "per_10k_leaf_pixels": {
+            "left": 21.162514827995256,
+            "right": 25.848930073766994,
+            "right_minus_left": 4.686415245771737,
+            "relative": 0.09968668811530328
+          },
+          "expected_right_at_fixed_cluster_totals": 426.2414406554778,
+          "right_minus_mesh_expectation": -2.2414406554777884,
+          "cluster_area_unavailable": 0
+        }
+      }
+    },
+    {
+      "id": "tree_8",
+      "budget": "unlimited",
+      "photo": {
+        "left": 0.717183109144234,
+        "right": 0.7764127833090051,
+        "right_minus_left": 0.059229674164771096,
+        "relative": 0.03965575592705069
+      },
+      "projection": "fit_and_camera",
+      "valid_patches": 37,
+      "core_pixels": 147016,
+      "visible_leaf_pixels": [
+        210750,
+        164030
+      ],
+      "before": {
+        "patch_correlation": 0.5263603507810182,
+        "ink_darkness": {
+          "left": 0.34830732904864375,
+          "right": 0.4836545411676672,
+          "right_minus_left": 0.13534721211902345,
+          "relative": 0.16268439331700746
+        },
+        "strokes": {
+          "left": 19370,
+          "right": 18293,
+          "per_10k_leaf_pixels": {
+            "left": 919.0984578884935,
+            "right": 1115.2228250929709,
+            "right_minus_left": 196.12436720447738,
+            "relative": 0.09640776451841523
+          },
+          "expected_right_at_fixed_cluster_totals": 18233.202046296487,
+          "right_minus_mesh_expectation": 59.797953703513485,
+          "cluster_area_unavailable": 0
+        }
+      },
+      "after": {
+        "patch_correlation": 0.8938358157954274,
+        "ink_darkness": {
+          "left": 0.2787832892054514,
+          "right": 0.39923199213136334,
+          "right_minus_left": 0.12044870292591192,
+          "relative": 0.17764895016588444
+        },
+        "strokes": {
+          "left": 17514,
+          "right": 17136,
+          "per_10k_leaf_pixels": {
+            "left": 831.0320284697509,
+            "right": 1044.6869475096019,
+            "right_minus_left": 213.65491903985094,
+            "relative": 0.11390561260825181
+          },
+          "expected_right_at_fixed_cluster_totals": 17143.76447211384,
+          "right_minus_mesh_expectation": -7.764472113838565,
+          "cluster_area_unavailable": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "100": {
+      "images": 15,
+      "mean_photo_side_delta": -0.0193363896781278,
+      "before": {
+        "mean_patch_correlation": 0.1036878996609255,
+        "scorable_images": 15,
+        "mean_ink_side_delta": 0.08993108979370354,
+        "right_darker": 15,
+        "right_higher_stroke_density": 15,
+        "mean_relative_stroke_density_delta": 0.27745649833817526,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 4,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.2467507423688531
+      },
+      "after": {
+        "mean_patch_correlation": 0.8016899797305841,
+        "scorable_images": 15,
+        "mean_ink_side_delta": -0.021066564862071122,
+        "right_darker": 6,
+        "right_higher_stroke_density": 6,
+        "mean_relative_stroke_density_delta": -0.056235379907173304,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 11,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.8927491438007094
+      },
+      "patch_correlation_improved": 15
+    },
+    "500": {
+      "images": 15,
+      "mean_photo_side_delta": -0.0193363896781278,
+      "before": {
+        "mean_patch_correlation": 0.09212670146456081,
+        "scorable_images": 15,
+        "mean_ink_side_delta": 0.12664647415957736,
+        "right_darker": 15,
+        "right_higher_stroke_density": 15,
+        "mean_relative_stroke_density_delta": 0.11541247136309642,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 4,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.23920501616270531
+      },
+      "after": {
+        "mean_patch_correlation": 0.8873349344678044,
+        "scorable_images": 15,
+        "mean_ink_side_delta": -0.027454668476221387,
+        "right_darker": 7,
+        "right_higher_stroke_density": 6,
+        "mean_relative_stroke_density_delta": -0.04609272578341936,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 11,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.9512827939710005
+      },
+      "patch_correlation_improved": 15
+    },
+    "1000": {
+      "images": 15,
+      "mean_photo_side_delta": -0.0193363896781278,
+      "before": {
+        "mean_patch_correlation": 0.0982839159235507,
+        "scorable_images": 15,
+        "mean_ink_side_delta": 0.13304367503173478,
+        "right_darker": 15,
+        "right_higher_stroke_density": 15,
+        "mean_relative_stroke_density_delta": 0.05314959327357086,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 4,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.29702443184461597
+      },
+      "after": {
+        "mean_patch_correlation": 0.8953018609795627,
+        "scorable_images": 15,
+        "mean_ink_side_delta": -0.026047533640412315,
+        "right_darker": 7,
+        "right_higher_stroke_density": 6,
+        "mean_relative_stroke_density_delta": -0.01652183120474162,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 11,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.9570430220821422
+      },
+      "patch_correlation_improved": 15
+    },
+    "unlimited": {
+      "images": 15,
+      "mean_photo_side_delta": -0.0193363896781278,
+      "before": {
+        "mean_patch_correlation": 0.0844858935045968,
+        "scorable_images": 15,
+        "mean_ink_side_delta": 0.1694925979002541,
+        "right_darker": 15,
+        "right_higher_stroke_density": 15,
+        "mean_relative_stroke_density_delta": 0.15031759070298142,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 4,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.3653434536060409
+      },
+      "after": {
+        "mean_patch_correlation": 0.9096017826954735,
+        "scorable_images": 15,
+        "mean_ink_side_delta": -0.03173397920474856,
+        "right_darker": 7,
+        "right_higher_stroke_density": 6,
+        "mean_relative_stroke_density_delta": -0.022664094563095906,
+        "side_match_when_photo_delta_at_least_0.025": {
+          "matches": 11,
+          "samples": 11
+        },
+        "between_image_side_correlation": 0.9648731620372754
+      },
+      "patch_correlation_improved": 15
+    }
+  }
+}

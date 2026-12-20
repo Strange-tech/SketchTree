@@ -6,7 +6,9 @@ SketchTree turns a single photograph of a tree into a layered pen sketch. A 3D t
 
 ## Explore the project
 
-The gallery contains **15 trees** at **four stroke settings** — 100, 500, 1,000 and unlimited. Select **All counts** on any tree to compare the four drawings. Choose **Replay** to see where a stroke belongs on the 3D model, or **SVG** to download its vector drawing.
+The gallery opens in **Unlimited**. Each sketch takes 8.2 seconds to draw and holds for 1.6 seconds before looping. Select **All counts** to compare 100, 500, 1,000 and unlimited strokes for any of the 15 trees. Choose **Replay** to locate a stroke on the 3D model, or **SVG** to download its vector drawing.
+
+The [lighting comparison](source/lighting.md) shows how shadows change with the direction of light in each photograph. Open **Drawing → Light** to inspect the shading guide for a tree.
 
 | Photograph | 100 strokes | 1,000 strokes |
 |:---:|:---:|:---:|
@@ -15,7 +17,7 @@ The gallery contains **15 trees** at **four stroke settings** — 100, 500, 1,00
 ## How the drawing unfolds
 
 1. **Outline.** Draw the trunk and branches, then trace the crown. In the unlimited version, foliage can erase specifically targeted parts of the branches.
-2. **Shading.** Use the model's illumination and depth to establish the large shadow shapes.
+2. **Shading.** Combine the vision model's reading of the photograph with measured foliage lightness, 3D normals and depth to establish the large shadow shapes.
 3. **Details.** Add leaf folds, hatching and small accents. Within each layer the pen follows neighboring leaf clusters as seen through the drawing camera.
 
 **V12.5** orders the same strokes as V12 in three passes. The synchronized comparison shows how the silhouette develops earlier, at the cost of additional pen travel. Each 3D model interprets a single photograph. The first tree uses a reference mesh. For the remaining fourteen examples, curated masks and hand-marked branch landmarks guide the fit. Geometry hidden in the photograph is inferred.

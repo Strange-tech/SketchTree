@@ -208,6 +208,9 @@ async function legacySession(key) {
 
 
 def player(source, legacy):
+    # Only use the light attached to this ink session, including in old HTML templates.
+    source=re.sub(r'session\.lighting\?\.toward_sun_xyz\s*\|\|\s*\[[^\]]+\]',
+                  'session.lighting.toward_sun_xyz',source)
     source=source.replace("default-src 'none';img-src", "default-src 'none';connect-src 'self';img-src")
     def section(text, begin, end, replacement):
         i=text.index(begin)

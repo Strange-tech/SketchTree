@@ -72,7 +72,7 @@ class Wood:
             neck=self.axes[parent][delta(parent).argmin(),3]
             self.neck[k]=(parent,max(neck,self.axes[k][0,3]))
         # Cast the sun direction into the two-dimensional sketch frame.
-        sun=doc.get('lighting',{}).get('toward_sun_xyz',[-.79,-.31,.53])
+        sun=doc['lighting']['toward_sun_xyz']
         self.dark=unit((self.camera[:2,:3] @ sun)*[-1.,1.])
 
     def emit(self,k,p,w,a,brush,score,phase):

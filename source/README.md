@@ -27,7 +27,8 @@ The first tree uses the original template. The other fourteen trees use curated 
 | --- | --- |
 | Camera fit | `pipeline/fit.py` uses `landmarks.json`, `masks/` and a matching reference photo. |
 | Geometry and passes | `pipeline/build.py` runs inside Blender with `pipeline/source.blend`. The template retains the original 322-mesh structure. `unionwood.py` and `scene.py` reconstruct a continuous woody surface and bake front and wood passes. |
-| Vector rendering | `pipeline/engine/draw.py` reads the camera, depth, lighting, ID, blade and stem passes and emits variable-width black ribbons and targeted erasure masks. |
+| [Photo lighting](lighting.md) | `pipeline/engine/vision_reader.py` reads per-image Codex vision profiles. `photo_light.py` combines those observations with masked photo lightness and 3D surface normals. |
+| Vector rendering | `pipeline/engine/draw.py` uses those tones, depth, IDs, blades and stems to draw black pressure ribbons and targeted erasure masks. |
 | Stroke budgets | `pipeline/budget/generate.py` selects strokes for a specified maximum. |
 | Projected routing | `pipeline/local/` groups strokes by projected leaf cluster. `pipeline/layers/order_layers.py` assigns outline, shading and detail passes. Each pass visits a cluster at most once. |
 | Validation | `pipeline/layers/audit.py` checks geometry, direction, camera projection, cluster visits, masks and rendering. `tests/` includes pressure-ink and scheduling checks. |
@@ -39,10 +40,10 @@ python -m pip install -r requirements.txt
 python -c "from pathlib import Path as P; from pipeline.fit import fit; d=P('outputs/fit'); d.mkdir(parents=True,exist_ok=True); fit(P('pipeline'),'tree_2',P('../docs/input/tree_2.jpeg'),d/'spec.json')"
 ```
 
-For a prepared set of V10 passes, run the renderer and the budget selector separately.
+For a prepared set of V10 passes, run the renderer and the budget selector separately. The gallery photos have cached vision profiles. A new photo without a matching profile is sent to Codex by the signed-in CLI. See [lighting and evaluation](lighting.md) for details.
 
 ```sh
-python pipeline/engine/draw.py --passes results-v10/tree/passes --out results-v10/tree
+python pipeline/engine/draw.py --passes results-v10/tree/passes --out results-v10/tree --photo ../docs/input/tree.jpg --mask pipeline/masks/tree.png
 python pipeline/budget/generate.py --base results-v10/tree --out results-v11/tree --max-strokes 100
 python pipeline/local/order.py --base results-v10/tree --previous results-v11/tree --out results-v12/tree --budgets 100
 ```
@@ -53,11 +54,12 @@ The Blender template has had local file-browser history removed. The public sour
 
 ## Repack an existing desktop export for GitHub Pages
 
-The public gallery is ready to serve from `docs/`. To export a new copy from a full desktop project, run both commands below from `source/`. Replace `DESKTOP_PROJECT` with the directory containing the original HTML players, inputs and intermediate results. Choose an empty output directory.
+The public gallery is ready to serve from `docs/`. To export an existing desktop project, run these commands from `source/`. Replace `DESKTOP_PROJECT` with the directory containing the original HTML players, inputs and intermediate results. Choose an empty output directory. This preserves the existing lighting. To change it, follow the [relighting workflow](lighting.md).
 
 ```sh
 python publish/pack_3d.py --root DESKTOP_PROJECT --out public-site
 python publish/pack_gallery.py --root DESKTOP_PROJECT --out public-site
+node publish/render_previews.cjs public-site
 ```
 
 Both viewers share the same compressed mesh. Each stroke record serves the gallery, the drawing player and the SVG exporter. The comparison can restore the preceding order from the saved indices and reversed-stroke markers.

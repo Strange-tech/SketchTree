@@ -1,6 +1,4 @@
-"""The same key light drives three scales of marks, from masses to leaf accents.
-No screen-space gradient or albedo is used to guess where the sun is.
-"""
+"""Light guides for foliage masses, turning planes and fine accents."""
 import math
 import random
 import re
@@ -20,8 +18,12 @@ def diffuse(raw):
                for k,w in zip('RGB',(.2126,.7152,.0722)))
 
 class Light:
-    def __init__(self,f,raw):
+    def __init__(self,f,raw,photo_prior=None):
         self.f=f
+        if photo_prior is not None:
+            from photo_light import apply
+            apply(self,f,raw,photo_prior)
+            return
         signal=diffuse(raw)
         coverage=np.clip(raw['Combined.A'],0.,1.)
         self.linear=small(signal)/np.maximum(.06,f.alpha)

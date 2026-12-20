@@ -1,0 +1,658 @@
+{
+  "tree": {
+    "sha256": "ccf516a25fc438e5d712a17e9c9520367759579e8a9e0de9514733c5fb2a53da",
+    "direction": [
+      0.12,
+      -0.99
+    ],
+    "contrast": 0.47,
+    "confidence": 0.73,
+    "grid": [
+      [
+        0.39,
+        0.34,
+        0.18,
+        0.22,
+        0.38
+      ],
+      [
+        0.44,
+        0.41,
+        0.24,
+        0.35,
+        0.34
+      ],
+      [
+        0.38,
+        0.53,
+        0.6,
+        0.74,
+        0.49
+      ],
+      [
+        0.5,
+        0.64,
+        0.93,
+        0.59,
+        0.5
+      ]
+    ],
+    "observation": "Soft overhead light catches the upper central tips. A dark pocket surrounds the low central fork and continues along the underside of the right-hand sprays.",
+    "backlit": false
+  },
+  "tree_2": {
+    "sha256": "e6beda29957063031ee5f72c39768c833e71ea01330342da9455c1dcac3c9310",
+    "direction": [
+      0.48,
+      -0.88
+    ],
+    "contrast": 0.36,
+    "confidence": 0.43,
+    "grid": [
+      [
+        0.5,
+        0.49,
+        0.61,
+        0.63,
+        0.5
+      ],
+      [
+        0.53,
+        0.6,
+        0.76,
+        0.83,
+        0.51
+      ],
+      [
+        0.48,
+        0.59,
+        0.77,
+        0.65,
+        0.47
+      ],
+      [
+        0.5,
+        0.57,
+        0.5,
+        0.51,
+        0.36
+      ]
+    ],
+    "observation": "This sparse crown reads largely in silhouette against bright cloud. The interior of the upper right bough is dark, while the rim and long descending right tip are lighter. Bright sky between twigs is excluded.",
+    "backlit": true
+  },
+  "tree_3": {
+    "sha256": "26c092b4150fbcc129030d504b91aac59ac3a2cbc9f38932bbc78f5f9c16ad35",
+    "direction": [
+      0.74,
+      -0.67
+    ],
+    "contrast": 0.8,
+    "confidence": 0.9,
+    "grid": [
+      [
+        0.37,
+        0.21,
+        0.12,
+        0.26,
+        0.5
+      ],
+      [
+        0.66,
+        0.67,
+        0.52,
+        0.25,
+        0.39
+      ],
+      [
+        0.72,
+        0.87,
+        0.8,
+        0.55,
+        0.46
+      ],
+      [
+        0.64,
+        0.75,
+        0.5,
+        0.64,
+        0.54
+      ]
+    ],
+    "observation": "Warm sunlight strikes the top and upper-right leaf shelves. Shade gathers deep under the central canopy and along the lower left bough. The long right limb has patches of light.",
+    "backlit": false
+  },
+  "tree_4": {
+    "sha256": "51cdebd006e1f26cb22a0ab7dc05aa85a4daec021e2eb38c1c4bae1949874942",
+    "direction": [
+      0.86,
+      -0.51
+    ],
+    "contrast": 0.96,
+    "confidence": 0.97,
+    "grid": [
+      [
+        0.5,
+        0.43,
+        0.31,
+        0.29,
+        0.5
+      ],
+      [
+        0.71,
+        0.86,
+        0.75,
+        0.36,
+        0.27
+      ],
+      [
+        0.93,
+        0.9,
+        0.69,
+        0.43,
+        0.28
+      ],
+      [
+        0.94,
+        0.88,
+        0.72,
+        0.5,
+        0.46
+      ]
+    ],
+    "observation": "The ground shadow falls left and sunlight catches the right face. The left half is a continuous shadow mass, deepest in the hanging lower-left crown. Top and right tips are bright.",
+    "backlit": false
+  },
+  "tree_5": {
+    "sha256": "577b97afe9a6e74f94a75875faf570ef6f67e78016bb16e422644460cf1b3247",
+    "direction": [
+      0.04,
+      1
+    ],
+    "contrast": 0.95,
+    "confidence": 0.97,
+    "grid": [
+      [
+        0.5,
+        0.63,
+        0.56,
+        0.57,
+        0.5
+      ],
+      [
+        0.56,
+        0.7,
+        0.61,
+        0.4,
+        0.51
+      ],
+      [
+        0.68,
+        0.52,
+        0.35,
+        0.19,
+        0.32
+      ],
+      [
+        0.41,
+        0.19,
+        0.12,
+        0.04,
+        0.11
+      ]
+    ],
+    "observation": "A very low sun shines through the fork from behind. Golden lower leaves glow on both sides, especially right of center. The upper orange crown and dense left bough are relatively dark. Exclude sky and sun glare.",
+    "backlit": true
+  },
+  "tree_6": {
+    "sha256": "07ba968a3f0df64104e367245d89ae11460988c289c868c5e9b64cb55c1bf88f",
+    "direction": [
+      -0.93,
+      -0.37
+    ],
+    "contrast": 0.89,
+    "confidence": 0.97,
+    "grid": [
+      [
+        0.38,
+        0.14,
+        0.39,
+        0.64,
+        0.5
+      ],
+      [
+        0.41,
+        0.39,
+        0.63,
+        0.83,
+        0.7
+      ],
+      [
+        0.49,
+        0.52,
+        0.38,
+        0.52,
+        0.84
+      ],
+      [
+        0.5,
+        0.5,
+        0.5,
+        0.4,
+        0.45
+      ]
+    ],
+    "observation": "Low warm light hits the left side of the trunk and upper-left sprays. The long arch on the right has a dark upper face and shaded core, with a few bright leaves on its hanging lower edge.",
+    "backlit": false
+  },
+  "tree_7": {
+    "sha256": "e689fef095c801da0d36f2f09a4df9c22508fc7b5a4d2b40612fd4d0e2d9d77f",
+    "direction": [
+      0.77,
+      -0.64
+    ],
+    "contrast": 0.6,
+    "confidence": 0.78,
+    "grid": [
+      [
+        0.5,
+        0.68,
+        0.52,
+        0.38,
+        0.5
+      ],
+      [
+        0.81,
+        0.75,
+        0.61,
+        0.48,
+        0.36
+      ],
+      [
+        0.76,
+        0.56,
+        0.55,
+        0.43,
+        0.37
+      ],
+      [
+        0.55,
+        0.45,
+        0.5,
+        0.47,
+        0.54
+      ]
+    ],
+    "observation": "Pine tips facing the upper right are pale. The upper-left interior and middle left tufts are in shade. Fine lower branches carry lighter tips. The checkerboard visible through the sparse crown is background.",
+    "backlit": false
+  },
+  "tree_8": {
+    "sha256": "badb1b8063cde4b6c6b4390764223a211603fbb0959d75d19bad7f90740859dd",
+    "direction": [
+      -0.76,
+      -0.65
+    ],
+    "contrast": 0.87,
+    "confidence": 0.95,
+    "grid": [
+      [
+        0.5,
+        0.29,
+        0.15,
+        0.3,
+        0.5
+      ],
+      [
+        0.38,
+        0.38,
+        0.64,
+        0.81,
+        0.91
+      ],
+      [
+        0.25,
+        0.53,
+        0.86,
+        0.68,
+        0.49
+      ],
+      [
+        0.52,
+        0.72,
+        0.86,
+        0.55,
+        0.84
+      ]
+    ],
+    "observation": "Sun from the upper left warms the top and left-facing orange leaf edges. Deep shadow collects in the right interior and under the central fork. A small low, sunlit orange tuft interrupts that shadow. Exclude the neighboring trees at right.",
+    "backlit": false
+  },
+  "tree_02": {
+    "sha256": "6b2213186acb7f2446fdcc5cf10fec6ca20e04a35d4310f2cec48213f1c31978",
+    "direction": [
+      0.77,
+      -0.64
+    ],
+    "contrast": 0.82,
+    "confidence": 0.94,
+    "grid": [
+      [
+        0.5,
+        0.62,
+        0.35,
+        0.25,
+        0.5
+      ],
+      [
+        0.45,
+        0.69,
+        0.43,
+        0.27,
+        0.37
+      ],
+      [
+        0.78,
+        0.81,
+        0.41,
+        0.46,
+        0.28
+      ],
+      [
+        0.85,
+        0.72,
+        0.59,
+        0.71,
+        0.37
+      ]
+    ],
+    "observation": "Upper-right light catches the tops of rounded sprays and the long right face. The lower-left branches remain in deep shade. Isolated dark undersides also occur below the broad right crown.",
+    "backlit": false
+  },
+  "tree_03": {
+    "sha256": "d9aa9e6c2b2bff3f81808597710d643984c17ac6961589f7e6047bb76561b1fd",
+    "direction": [
+      0.73,
+      -0.68
+    ],
+    "contrast": 0.83,
+    "confidence": 0.94,
+    "grid": [
+      [
+        0.49,
+        0.35,
+        0.32,
+        0.18,
+        0.42
+      ],
+      [
+        0.62,
+        0.59,
+        0.52,
+        0.28,
+        0.24
+      ],
+      [
+        0.76,
+        0.66,
+        0.75,
+        0.46,
+        0.31
+      ],
+      [
+        0.67,
+        0.84,
+        0.89,
+        0.72,
+        0.56
+      ]
+    ],
+    "observation": "The upper and outer right canopy is well lit. Most of the middle left, lower left and inner fork form one broad shaded area. The trunk has a narrow highlight on the right.",
+    "backlit": false
+  },
+  "tree_04": {
+    "sha256": "dc3532a36df78413ab57fdbd16a2697c11c56607fe5e418d6fb99687443d0763",
+    "direction": [
+      -0.06,
+      -1
+    ],
+    "contrast": 0.76,
+    "confidence": 0.79,
+    "grid": [
+      [
+        0.5,
+        0.24,
+        0.16,
+        0.24,
+        0.5
+      ],
+      [
+        0.33,
+        0.31,
+        0.49,
+        0.38,
+        0.33
+      ],
+      [
+        0.63,
+        0.74,
+        0.81,
+        0.61,
+        0.45
+      ],
+      [
+        0.6,
+        0.87,
+        0.5,
+        0.69,
+        0.72
+      ]
+    ],
+    "observation": "Light is strongest overhead, illuminating both top shelves and the right tip. The center behind the fork, the low left tuft and the undersides of the two side branches are dark.",
+    "backlit": false
+  },
+  "tree_05": {
+    "sha256": "1561a18181501bd32c670d5c429f565eb3cc655a613c6f44c979895b2e7b1b85",
+    "direction": [
+      0.87,
+      -0.49
+    ],
+    "contrast": 0.89,
+    "confidence": 0.96,
+    "grid": [
+      [
+        0.5,
+        0.32,
+        0.24,
+        0.22,
+        0.5
+      ],
+      [
+        0.79,
+        0.76,
+        0.54,
+        0.31,
+        0.18
+      ],
+      [
+        0.67,
+        0.72,
+        0.83,
+        0.56,
+        0.25
+      ],
+      [
+        0.46,
+        0.71,
+        0.68,
+        0.4,
+        0.5
+      ]
+    ],
+    "observation": "The right side of the trunk and the outer right foliage receive strong light. The middle left mass and inner junctions are in deep shade. The lowest horizontal bough catches light near both tips.",
+    "backlit": false
+  },
+  "tree_06": {
+    "sha256": "e93bf5c748c95574eac40a94839cc32d14f6767715419c44f8718e373bfa281b",
+    "direction": [
+      -0.23,
+      -0.97
+    ],
+    "contrast": 0.42,
+    "confidence": 0.56,
+    "grid": [
+      [
+        0.43,
+        0.19,
+        0.3,
+        0.53,
+        0.45
+      ],
+      [
+        0.63,
+        0.48,
+        0.65,
+        0.61,
+        0.47
+      ],
+      [
+        0.5,
+        0.36,
+        0.6,
+        0.57,
+        0.67
+      ],
+      [
+        0.5,
+        0.43,
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "observation": "Soft high light defines the top of each sparse tuft. The brightest tips sit just left of the apex. The shaded pockets are scattered in the upper center, under the right branches and at the middle fork.",
+    "backlit": false
+  },
+  "tree_07": {
+    "sha256": "9be11ad83d6137509c1135137dd2363c2d32d826e0a394fb81b414ad8f1061c5",
+    "direction": [
+      -0.59,
+      -0.81
+    ],
+    "contrast": 0.57,
+    "confidence": 0.72,
+    "grid": [
+      [
+        0.5,
+        0.46,
+        0.46,
+        0.53,
+        0.5
+      ],
+      [
+        0.52,
+        0.47,
+        0.62,
+        0.38,
+        0.5
+      ],
+      [
+        0.4,
+        0.51,
+        0.89,
+        0.6,
+        0.51
+      ],
+      [
+        0.31,
+        0.58,
+        0.87,
+        0.88,
+        0.68
+      ]
+    ],
+    "observation": "The upper tier has scattered light catching both sides. Shadows deepen around the central leader and strongly toward the lower right. The left skirts retain bright green tips.",
+    "backlit": false
+  },
+  "tree_08": {
+    "sha256": "f32b8c46f6eb317575ae8f98f1720102c4940c0b74cebc7ec5e7902ebfd9543d",
+    "direction": [
+      0.2,
+      -0.98
+    ],
+    "contrast": 0.38,
+    "confidence": 0.59,
+    "grid": [
+      [
+        0.5,
+        0.32,
+        0.26,
+        0.18,
+        0.5
+      ],
+      [
+        0.33,
+        0.6,
+        0.48,
+        0.44,
+        0.33
+      ],
+      [
+        0.48,
+        0.66,
+        0.76,
+        0.68,
+        0.39
+      ],
+      [
+        0.31,
+        0.46,
+        0.83,
+        0.62,
+        0.36
+      ]
+    ],
+    "observation": "The pink blossom tips around the rim are softly lit on both sides, with a pale upper-right fringe. Deepest shade sits just above the central fork. An additional darker band falls inside the left canopy.",
+    "backlit": false
+  },
+  "tree_public": {
+    "sha256": "9674a82af92abd8527c1f41b1fb71b30e36433d2d4649a0fa2ad2720138b6f72",
+    "direction": [
+      0.12,
+      -0.99
+    ],
+    "contrast": 0.47,
+    "confidence": 0.73,
+    "grid": [
+      [
+        0.39,
+        0.34,
+        0.18,
+        0.22,
+        0.38
+      ],
+      [
+        0.44,
+        0.41,
+        0.24,
+        0.35,
+        0.34
+      ],
+      [
+        0.38,
+        0.53,
+        0.6,
+        0.74,
+        0.49
+      ],
+      [
+        0.5,
+        0.64,
+        0.93,
+        0.59,
+        0.5
+      ]
+    ],
+    "observation": "Soft overhead light catches the upper central tips. A dark pocket surrounds the low central fork and continues along the underside of the right-hand sprays.",
+    "backlit": false
+  }
+}
